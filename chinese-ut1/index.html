@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中二中文科 UT 重點溫習筆記本｜簡約手繪互動版</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-bg: #FBF8F1;
+      --ink: #2D2A26;
+      --hl-yellow: #FFE680;
+      --hl-mint: #B8F2E6;
+      --hl-pink: #FFCAD4;
+      --hl-blue: #BDE0FE;
+      --hl-purple: #E2CFEA;
+    }
+    body {
+      background-color: var(--paper-bg);
+      background-image: 
+        linear-gradient(to right, rgba(45, 42, 38, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 42, 38, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: 'Klee One', 'Noto Sans TC', sans-serif;
+    }
+    .sketch-box {
+      background: #FFFDF9;
+      border: 2px solid var(--ink);
+      border-radius: 18px 6px 20px 8px / 8px 18px 6px 20px;
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sketch-box-sm {
+      background: #FFFDF9;
+      border: 2px solid var(--ink);
+      border-radius: 12px 4px 14px 5px / 5px 14px 4px 12px;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+    .sketch-btn {
+      border: 2px solid var(--ink);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 2px 2px 0px var(--ink);
+      transition: all 0.12s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sketch-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+    .sketch-btn:active, .sketch-btn.active-tab {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--ink);
+    }
+    .hl-yellow {
+      background: linear-gradient(104deg, rgba(255,230,128,0) 0.9%, rgba(255,230,128,0.85) 2.4%, rgba(255,230,128,0.65) 93%, rgba(255,230,128,0) 98%);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .hl-mint {
+      background: linear-gradient(104deg, rgba(184,242,230,0) 0.9%, rgba(184,242,230,0.85) 2.4%, rgba(184,242,230,0.65) 93%, rgba(184,242,230,0) 98%);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .hl-pink {
+      background: linear-gradient(104deg, rgba(255,202,212,0) 0.9%, rgba(255,202,212,0.85) 2.4%, rgba(255,202,212,0.65) 93%, rgba(255,202,212,0) 98%);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .hl-blue {
+      background: linear-gradient(104deg, rgba(189,224,254,0) 0.9%, rgba(189,224,254,0.85) 2.4%, rgba(189,224,254,0.65) 93%, rgba(189,224,254,0) 98%);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .washi-tape {
+      position: relative;
+    }
+    .washi-tape::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 96px;
+      height: 20px;
+      background: rgba(255, 230, 128, 0.7);
+      border: 1px dashed rgba(45, 42, 38, 0.35);
+      pointer-events: none;
+    }
+    .cloze-word {
+      display: inline-block;
+      padding: 1px 6px;
+      margin: 0 2px;
+      border-bottom: 2px dashed var(--ink);
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      font-weight: 700;
+      background-color: var(--hl-yellow);
+    }
+    .cloze-hidden {
+      background-color: #2D2A26 !important;
+      color: transparent !important;
+      user-select: none;
+    }
+    .cloze-hidden::after {
+      content: "點擊偷看";
+      color: #FBF8F1;
+      font-size: 0.72rem;
+      font-weight: 400;
+      margin-left: 2px;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FBF8F1; }
+    ::-webkit-scrollbar-thumb { background: #C8C2B8; border-radius: 4px; border: 1px solid #2D2A26; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- 頂部手繪標題與導航列 -->
+  <header class="sticky top-0 z-40 bg-[#FBF8F1]/95 backdrop-blur border-b-2 border-[#2D2A26] px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" stroke="#2D2A26" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="8" width="26" height="32" rx="3" fill="#FFE680"/>
+          <line x1="12" y1="8" x2="12" y2="40"/>
+          <line x1="19" y1="8" x2="19" y2="40"/>
+          <line x1="26" y1="8" x2="26" y2="40"/>
+          <path d="M38 6 L43 11 L29 29 L23 30 L24 24 Z" fill="#FFCAD4"/>
+          <path d="M23 30 C20 33 17 34 15 33 C16 30 18 27 24 24" fill="#2D2A26"/>
+        </svg>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl md:text-2xl font-bold tracking-tight">中二中文科 UT 重點溫習手冊</h1>
+            <span class="text-xs px-2 py-0.5 bg-[#FFE680] border border-[#2D2A26] rounded-full font-bold">單元一專攻版</span>
+            <button onclick="downloadSelfHtml()" class="sketch-btn bg-white px-2.5 py-0.5 text-xs font-bold" title="下載此 HTML 檔案">💾 下載 HTML 檔</button>
+          </div>
+          <p class="text-xs md:text-sm text-stone-600">範圍：《孟嘗君列傳》・《回家》・語文運用及文言知識庫・《續子不語．鬼狀》</p>
+        </div>
+      </div>
+
+      <!-- 主導航按鈕 -->
+      <nav class="flex flex-wrap justify-center gap-1.5 md:gap-2">
+        <button onclick="switchMainTab('notes')" id="tab-btn-notes" class="sketch-btn active-tab bg-[#FFE680] px-3 py-1.5 text-sm font-bold flex items-center gap-1">
+          <span>📖</span> 課文筆記
+        </button>
+        <button onclick="switchMainTab('cloze')" id="tab-btn-cloze" class="sketch-btn bg-white px-3 py-1.5 text-sm font-bold flex items-center gap-1">
+          <span>🖍️</span> 必背默寫
+        </button>
+        <button onclick="switchMainTab('flashcards')" id="tab-btn-flashcards" class="sketch-btn bg-white px-3 py-1.5 text-sm font-bold flex items-center gap-1">
+          <span>🗂️</span> 文言閃卡
+        </button>
+        <button onclick="switchMainTab('podcast')" id="tab-btn-podcast" class="sketch-btn bg-white px-3 py-1.5 text-sm font-bold flex items-center gap-1">
+          <span>🎧</span> Podcast 隨身聽
+        </button>
+        <button onclick="switchMainTab('quiz')" id="tab-btn-quiz" class="sketch-btn bg-[#B8F2E6] px-3 py-1.5 text-sm font-bold flex items-center gap-1">
+          <span>✏️</span> 互動測驗
+        </button>
+        <button onclick="switchMainTab('mistakes')" id="tab-btn-mistakes" class="sketch-btn bg-[#FFCAD4] px-3 py-1.5 text-sm font-bold flex items-center gap-1">
+          <span>📓</span> 錯題本 <span id="mistake-badge" class="ml-0.5 px-1.5 py-0.2 bg-[#2D2A26] text-white rounded-full text-xs">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="max-w-6xl mx-auto px-4 pt-6">
+
+    <!-- ==================== 模組 1：課文與精華筆記區 ==================== -->
+    <section id="section-notes" class="space-y-6">
+      <div class="sketch-box p-4 bg-[#FFFDF9]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-sm font-bold text-stone-600">📌 選擇溫習課題（只列 UT 必考範圍）：</span>
+          <span class="text-xs bg-[#BDE0FE] px-2.5 py-1 border border-[#2D2A26] rounded-full font-bold">💡 點擊文言句子可切換白話對譯</span>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+          <button onclick="switchNoteTopic('meng')" id="note-tab-meng" class="sketch-btn active-tab bg-[#FFE680] p-2.5 text-left">
+            <div class="text-xs text-stone-600 font-bold">講讀課文 (一)</div>
+            <div class="text-base font-bold">📜《孟嘗君列傳》</div>
+          </button>
+          <button onclick="switchNoteTopic('home')" id="note-tab-home" class="sketch-btn bg-white p-2.5 text-left">
+            <div class="text-xs text-stone-600 font-bold">導讀課文 (二)</div>
+            <div class="text-base font-bold">🚂《回家》龍應台</div>
+          </button>
+          <button onclick="switchNoteTopic('lang')" id="note-tab-lang" class="sketch-btn bg-white p-2.5 text-left">
+            <div class="text-xs text-stone-600 font-bold">P.1.14-16 & P.1.42-44</div>
+            <div class="text-base font-bold">🔤 語文運用＆文言庫</div>
+          </button>
+          <button onclick="switchNoteTopic('ghost')" id="note-tab-ghost" class="sketch-btn bg-white p-2.5 text-left">
+            <div class="text-xs text-stone-600 font-bold">文言篇章練習 (一)</div>
+            <div class="text-base font-bold">👻《續子不語．鬼狀》</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 課題 1：《孟嘗君列傳》筆記內容 -->
+      <div id="note-content-meng" class="space-y-6">
+        <div class="sketch-box-sm p-3 bg-[#BDE0FE]/40 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎧</span>
+            <div>
+              <div class="text-sm font-bold">對應課題 Podcast：《孟嘗君列傳》全方位溫習（嘉嘉、阿傑主持）</div>
+              <div class="text-xs text-stone-600">涵蓋戰國四公子、三段段意、兩處插敍、第三人稱好處、B→E→C→D→A 排序、王安石比較</div>
+            </div>
+          </div>
+          <button onclick="openPodcastTopic(0)" class="sketch-btn bg-[#FFE680] px-3 py-1 text-xs font-bold">▶️ 前往收聽及看時間軸</button>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="sketch-box p-4 washi-tape">
+            <h3 class="font-bold text-lg border-b-2 border-dashed border-[#2D2A26] pb-1.5 mb-2">📚 課文背景與常識</h3>
+            <ul class="text-sm space-y-1.5 leading-relaxed">
+              <li>• <b>作者</b>：西漢史學家 <span class="hl-yellow">司馬遷</span></li>
+              <li>• <b>出處</b>：《史記》（中國第一部<span class="hl-mint">紀傳體通史</span>，「本紀」記帝王，「列傳」記大臣或重要人物）</li>
+              <li>• <b>主角</b>：孟嘗君名<b>田文</b>，齊威王之孫，封於薛，廣招賓客，食客三千。</li>
+              <li>• <b>戰國四公子</b>：齊國<b>孟嘗君</b>（田文）、趙國<b>平原君</b>（趙勝）、魏國<b>信陵君</b>（魏無忌）、楚國<b>春申君</b>（黃歇）。</li>
+            </ul>
+          </div>
+          <div class="sketch-box p-4 md:col-span-2 bg-[#FFFDF9] washi-tape">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-[#2D2A26] pb-1.5 mb-2">
+              <h3 class="font-bold text-lg">🎯 課文主旨（測驗必背標準答案）</h3>
+              <span class="text-xs bg-[#FFCAD4] px-2 py-0.5 rounded border border-[#2D2A26] font-bold">必背 8 字核心</span>
+            </div>
+            <p class="text-base leading-relaxed">
+              本文記敍孟嘗君獲秦昭王任命為秦相，但昭王聽信臣下進言，以為孟嘗君會危害秦國，打算殺害孟嘗君；孟嘗君得到能作<span class="hl-yellow">「狗盜」和「雞鳴」</span>的兩個賓客幫助，得以脫險，藉此表現孟嘗君<span class="hl-pink text-lg">招納賢士，不論出身的胸襟</span>。
+            </p>
+            <div class="mt-3 pt-2 border-t border-stone-300 text-xs text-stone-700 flex flex-wrap gap-2">
+              <span class="bg-stone-100 px-2 py-1 rounded border border-stone-400">🐾 <b>成語「雞鳴狗盜」（或狗盜雞鳴）</b>：① 指微不足道的技能，或擁有這類技能的人；② 形容偷偷摸摸地幹不正當的事，或泛指幹這些事的人。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sketch-box p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#2D2A26] pb-3 mb-4">
+            <div>
+              <h3 class="font-bold text-lg">📜《孟嘗君列傳》原文・白話逐段對譯與段意</h3>
+              <p class="text-xs text-stone-600">重點文言字詞已用螢光筆標示，可切換閱讀模式</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="setMengReadMode('both')" id="meng-mode-both" class="sketch-btn active-tab bg-[#FFE680] px-2.5 py-1 text-xs font-bold">雙語對照</button>
+              <button onclick="setMengReadMode('classical')" id="meng-mode-classical" class="sketch-btn bg-white px-2.5 py-1 text-xs font-bold">只看原文</button>
+              <button onclick="setMengReadMode('modern')" id="meng-mode-modern" class="sketch-btn bg-white px-2.5 py-1 text-xs font-bold">只看語譯</button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-3.5 rounded-xl border-2 border-[#2D2A26] bg-[#FBF8F1]">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 bg-[#2D2A26] text-white text-xs font-bold rounded">第 1 段（入秦拜相與被囚求救）</span>
+                <span class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded border border-rose-300">📌 含插敍一：交代狐白裘已獻昭王</span>
+              </div>
+              <p class="meng-classical text-base leading-relaxed mb-2 font-medium">
+                齊湣王二十五年，<span class="hl-yellow" title="復：再、又；卒：終於">復卒</span>使孟嘗君入秦，昭王即<span class="hl-blue" title="以：動詞，任命">以</span>孟嘗君為秦相。人或說秦昭王曰：「孟嘗君賢，而又齊族也，<span class="hl-pink" title="必考語譯句">今相秦，必先齊而後秦，秦其危矣。</span>」於是秦昭王<span class="hl-mint" title="乃：順承關係，就／於是">乃</span>止。囚孟嘗君，謀欲殺之。孟嘗君使人抵昭王幸姬求<span class="hl-yellow" title="解：解救">解</span>。幸姬曰：「妾願得君狐白裘。」<span class="underline decoration-wavy decoration-rose-500" title="插敍句">此時孟嘗君有一狐白裘，<span class="hl-yellow" title="直：通「值」，價值">直</span>千金，天下無雙，入秦獻之昭王，更無他裘。</span>孟嘗君<span class="hl-yellow" title="患：憂慮／擔心">患</span>之，遍問客，<span class="hl-mint" title="莫：代詞，沒有誰">莫</span>能對。
+              </p>
+              <p class="meng-modern text-sm text-stone-700 bg-white p-2.5 rounded border border-stone-300 leading-relaxed">
+                <b>【白話語譯】</b>齊湣王二十五年，再（終於）派孟嘗君到秦國，秦昭王立即任命孟嘗君為秦國宰相。有人遊說秦昭王說：「孟嘗君賢能，而且是齊王同宗，<b>現在擔任秦國宰相，籌謀時必定先替齊國打算，之後才考慮秦國，秦國可要危險了。</b>」於是秦昭王就罷免了他。把孟嘗君囚禁起來，圖謀殺害他。孟嘗君派人到昭王寵妾那裏請求<b>解救</b>。寵妾說：「我希望得到您的狐白裘。」（插敍：）這時孟嘗君有一件狐白裘，<b>價值</b>千金，天下無雙，到秦國時已獻給了昭王，再沒有其他狐白裘了。孟嘗君<b>憂慮／擔心</b>這件事，問遍所有門客，<b>沒有誰</b>能提出應對辦法。
+              </p>
+              <div class="mt-2 text-xs font-bold text-[#2D2A26] bg-[#FFE680]/60 p-2 rounded border border-[#2D2A26]">
+                📝 <b>必背段意 (1)</b>：記述孟嘗君被任命為宰相，後來秦昭王擔心孟嘗君會危害秦國，圖謀殺害他；孟嘗君派人向昭王的寵妾求救，她要求孟嘗君以狐白裘作為求情條件，而孟嘗君的唯一一件狐白裘已獻給昭王。
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl border-2 border-[#2D2A26] bg-[#FBF8F1]">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 bg-[#2D2A26] text-white text-xs font-bold rounded">第 2 段（狗盜偷裘與雞鳴過關）</span>
+                <span class="text-xs font-bold text-sky-800 bg-sky-100 px-2 py-0.5 rounded border border-sky-300">📌 注意 5 個「出」字不同意思</span>
+              </div>
+              <p class="meng-classical text-base leading-relaxed mb-2 font-medium">
+                <span class="hl-yellow" title="坐：通「座」，末席，表示地位低下">最下坐</span>有能為狗盜者，曰：「臣能得狐白裘。」乃夜為狗，<span class="hl-blue" title="以：連詞，來">以</span>入秦宮<span class="hl-yellow" title="臧：通「藏」，貯存財物的倉庫">臧</span>中，取所獻狐白裘至，以獻秦王幸姬。幸姬為言昭王，昭王釋孟嘗君。孟嘗君得<span class="hl-pink" title="出(1)：獲釋／釋放">出</span>，<span class="hl-mint" title="即：時間詞，立即">即</span>馳去，更<span class="hl-yellow" title="封傳：出關或投宿驛站的通行憑證">封傳</span>，變名姓以<span class="hl-pink" title="出(2)：離開">出</span>關。夜半至函谷關。秦昭王後悔<span class="hl-pink" title="出(3)：釋放">出</span>孟嘗君，<span class="hl-yellow" title="求：尋找">求</span>之<span class="hl-mint" title="已：時間詞，已經">已</span>去，即使人<span class="hl-yellow" title="馳傳：駕驛站專用車馬快跑">馳傳</span>逐之。孟嘗君至關，關法雞鳴而<span class="hl-pink" title="出(4)：放行">出</span>客，孟嘗君恐追至，客之居下坐者有能為雞鳴，而雞齊鳴，遂<span class="hl-yellow" title="發傳：出示封傳（通行憑證）">發傳</span><span class="hl-pink" title="出(5)：由內至外拿出／出關">出</span>。
+              </p>
+              <p class="meng-modern text-sm text-stone-700 bg-white p-2.5 rounded border border-stone-300 leading-relaxed">
+                <b>【白話語譯】</b>坐在<b>末席（地位最低）</b>有個擅長裝狗偷竊的賓客說：「我能取得狐白裘。」於是他在夜晚裝作狗，潛入秦宮的<b>倉庫</b>中，取回之前獻上的狐白裘，用來獻給秦王寵妾。寵妾替孟嘗君向昭王求情，昭王釋放孟嘗君。孟嘗君獲<b>釋放</b>後，<b>立即</b>乘快車離去，更改<b>通行憑證（封傳）</b>，改名換姓<b>離開</b>關口。半夜到達函谷關。秦昭王後悔<b>釋放</b>了孟嘗君，<b>尋找</b>他時他<b>已經</b>離去，立即派人駕着驛站快車追捕他。孟嘗君到了函谷關，關卡制度規定雞啼才<b>放行</b>客人，孟嘗君害怕追兵趕到，居於末席的賓客中有懂得模仿雞啼的人，一啼叫附近的雞也一齊啼叫，於是<b>出示通行憑證</b>順利<b>出關</b>。
+              </p>
+              <div class="mt-2 text-xs font-bold text-[#2D2A26] bg-[#FFE680]/60 p-2 rounded border border-[#2D2A26]">
+                📝 <b>必背段意 (2)</b>：記述能作「狗盜」的賓客偷回狐白裘，寵妾獲得狐白裘後向昭王說情，孟嘗君獲釋，並迅速逃走；後來昭王感到後悔，派人追捕他。能作「雞鳴」的賓客模仿雞鳴，騙得關員開函谷關。
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl border-2 border-[#2D2A26] bg-[#FBF8F1]">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 bg-[#2D2A26] text-white text-xs font-bold rounded">第 3 段（成功脫險與賓客心服）</span>
+                <span class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded border border-rose-300">📌 含插敍二：追述二人初時被羞辱</span>
+              </div>
+              <p class="meng-classical text-base leading-relaxed mb-2 font-medium">
+                <span class="hl-pink" title="出(6)：出關">出</span>如<span class="hl-mint" title="食頃：一頓飯的時間，形容時間很短／不久">食頃</span>，秦追果至關，已後孟嘗君<span class="hl-pink" title="出(7)：出關">出</span>，<span class="hl-mint" title="乃：順承關係，就">乃</span>還。<span class="underline decoration-wavy decoration-rose-500" title="插敍句"><span class="hl-mint" title="始：時間詞，當初">始</span>孟嘗君列此二人於賓客，賓客盡羞之</span>，<span class="hl-pink" title="必考語譯句">及孟嘗君有秦難，<span class="hl-mint" title="卒：終於">卒</span>此二人拔之。</span>自是之後，客皆服。
+              </p>
+              <p class="meng-modern text-sm text-stone-700 bg-white p-2.5 rounded border border-stone-300 leading-relaxed">
+                <b>【白話語譯】</b><b>出關</b>後大約<b>一頓飯的時間（不久）</b>，秦國追兵果然趕到函谷關，但已經落後於孟嘗君<b>出關</b>的時間，<b>就</b>撤回了。（插敍：）<b>當初</b>孟嘗君把這兩個人安置在門客中，門客全都因與他們同列而感到羞恥，<b>等到孟嘗君在秦國遭遇劫難，終於靠着這兩個人解救他。</b>從此之後，門客全都信服了。
+              </p>
+              <div class="mt-2 text-xs font-bold text-[#2D2A26] bg-[#FFE680]/60 p-2 rounded border border-[#2D2A26]">
+                📝 <b>必背段意 (3)</b>：記述秦兵追不到孟嘗君，被迫回頭，並敍述「雞鳴」和「狗盜」的賓客由被輕視到受重視的經過。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="sketch-box p-4">
+            <h3 class="font-bold text-lg border-b-2 border-[#2D2A26] pb-2 mb-3">🛠️ 記敍手法與人物分析（必考問答）</h3>
+            <div class="space-y-3 text-sm">
+              <div class="p-2.5 bg-[#FBF8F1] rounded border border-[#2D2A26]">
+                <div class="font-bold text-rose-700">1. 兩處插敍法的作用（P.1.11 能力訓練）</div>
+                <p class="mt-1">• <b>第 1 段插敍</b>（有一狐白裘已獻昭王）：<span class="hl-yellow">說明因由</span>（解釋為何無法再拿出一件狐白裘，開啟偷裘情節）。</p>
+                <p class="mt-1">• <b>第 3 段插敍</b>（始列二人於賓客，賓客盡羞之）：<span class="hl-pink">深化主題</span>（與後文「客皆服」強烈對比，凸顯孟嘗君不計出身、廣納賢士的胸襟）。</p>
+              </div>
+              <div class="p-2.5 bg-[#FBF8F1] rounded border border-[#2D2A26]">
+                <div class="font-bold text-sky-800">2. 第三人稱敍事的三大好處（3 分題）</div>
+                <p class="mt-1">作者以<span class="hl-blue">第三人稱（旁觀者角度）</span>敍事：① 可以自由、深入地寫出人物的內心世界；② 清楚講述事情的來龍去脈；③ 令故事內容敍述得全面和客觀。</p>
+              </div>
+              <div class="p-2.5 bg-[#FBF8F1] rounded border border-[#2D2A26]">
+                <div class="font-bold text-emerald-800">3. 孟嘗君 vs 秦昭王「用人之道」對比</div>
+                <p class="mt-1">• <b>孟嘗君</b>：<span class="hl-mint">不論出身</span>（收留最下坐的雞鳴狗盜之徒）、<span class="hl-mint">用人不疑</span>（完全信任末座賓客的計策）。</p>
+                <p class="mt-1">• <b>秦昭王</b>：<span class="hl-pink">反覆善變、用人猜忌</span>（任命孟嘗君為相，卻聽信臣下幾句進言便懷疑並欲殺害他）。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sketch-box p-4">
+            <h3 class="font-bold text-lg border-b-2 border-[#2D2A26] pb-2 mb-3">⚖️ 比較閱讀：司馬遷 vs 王安石《讀孟嘗君傳》</h3>
+            <div class="p-3 bg-amber-50/70 rounded border border-[#2D2A26] text-xs leading-relaxed mb-3">
+              <b>《讀孟嘗君傳》王安石（課本 P.1.13）：</b><br/>
+              「世皆稱孟嘗君能得士，士以故歸之，而卒賴其力，以脫於虎豹之秦。嗟乎！孟嘗君特雞鳴狗盜之雄耳，豈足以言得士？不然，擅齊之強，得一士焉，宜可以南面而制秦，尚何取雞鳴狗盜之力哉？夫雞鳴狗盜之出其門，此士之所以不至也。」
+            </div>
+            <table class="w-full text-xs border-collapse border border-[#2D2A26]">
+              <thead>
+                <tr class="bg-[#FFE680]">
+                  <th class="border border-[#2D2A26] p-2 text-left">比較項目</th>
+                  <th class="border border-[#2D2A26] p-2 text-left">司馬遷《孟嘗君列傳》</th>
+                  <th class="border border-[#2D2A26] p-2 text-left">王安石《讀孟嘗君傳》</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">對孟嘗君態度</td>
+                  <td class="border border-[#2D2A26] p-2"><span class="hl-mint">讚賞肯定</span></td>
+                  <td class="border border-[#2D2A26] p-2"><span class="hl-pink">批評否定</span></td>
+                </tr>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">核心觀點</td>
+                  <td class="border border-[#2D2A26] p-2">讚揚他<b>招納賢士、不論出身</b>，連微不足道的雞鳴狗盜之徒也能在危急時助他脫險。</td>
+                  <td class="border border-[#2D2A26] p-2">認為他只是<b>「雞鳴狗盜之徒」的領袖</b>，算不上「得士」；正因門下有這類人，<b>真正的賢士才不願前來投靠</b>。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 課題 2：《回家》筆記內容 -->
+      <div id="note-content-home" class="space-y-6 hidden">
+        <div class="sketch-box-sm p-3 bg-[#FFCAD4]/40 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎧</span>
+            <div>
+              <div class="text-sm font-bold">對應課題 Podcast：《回家》（龍應台）深度溫習（阿傑、阿儀主持）</div>
+              <div class="text-xs text-stone-600">涵蓋《目送》背景、現實與回憶插敍結構、三個場景、家的雙重含義、「時光機器」比喻分析</div>
+            </div>
+          </div>
+          <button onclick="openPodcastTopic(1)" class="sketch-btn bg-[#FFE680] px-3 py-1 text-xs font-bold">▶️ 前往收聽及看時間軸</button>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="sketch-box p-4 washi-tape">
+            <h3 class="font-bold text-lg border-b-2 border-dashed border-[#2D2A26] pb-1.5 mb-2">👩‍💼 作者與背景</h3>
+            <ul class="text-sm space-y-1.5 leading-relaxed">
+              <li>• <b>作者</b>：<span class="hl-yellow">龍應台</span>（1952年生於台灣高雄）</li>
+              <li>• <b>出處</b>：散文集<span class="hl-mint">《目送》</span>（探討親情、年老與時光流逝）</li>
+              <li>• <b>記敍人稱</b>：<span class="hl-blue">第一人稱（「我」）</span></li>
+              <li>• <b>人稱好處（必背）</b>：敍述「我」的親身經歷和感受，能<b>真切地抒發感情</b>，令讀者感到親切可信，了解「我」的切身感受，加強抒情效果。</li>
+            </ul>
+          </div>
+          <div class="sketch-box p-4 md:col-span-2 washi-tape">
+            <h3 class="font-bold text-lg border-b-2 border-dashed border-[#2D2A26] pb-1.5 mb-2">🎯《回家》課文主旨（必背標準答案）</h3>
+            <p class="text-base leading-relaxed">
+              本文敍述<span class="hl-yellow">作者和哥哥、弟弟帶媽媽乘火車回鄉，腦部退化的媽媽在旅途中常常嚷着要回家</span>一事，並憶述母親<span class="hl-mint">腦部退化後的種種行為</span>，表現<span class="hl-pink text-lg">母親與子女間深厚的親情和作者對美好時光流逝的感慨</span>。
+            </p>
+            <div class="mt-3 p-2.5 bg-[#FBF8F1] rounded border border-[#2D2A26] text-xs">
+              💡 <b>重點字詞庫（P.1.34）</b>：<b>扶老攜幼</b>、<b>川流不息</b>、<b>忽明忽滅</b>、<b>惶惑</b>（惶恐疑惑）、<b>倉皇</b>（慌張）、<b>悽惻</b>（悲傷淒涼）、<b>窸窸窣窣</b>（粵音 sik1 soet1，擬聲詞，形容輕微細碎的腳步聲）、<b>顫巍巍</b>、<b>亦步亦趨</b>。
+            </div>
+          </div>
+        </div>
+
+        <div class="sketch-box p-5">
+          <h3 class="font-bold text-lg border-b-2 border-[#2D2A26] pb-2 mb-4">🕰️ 課文三段結構與記敍手法（現實 ➔ 回憶插敍 ➔ 現實）</h3>
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-3.5 rounded-xl border-2 border-[#2D2A26] bg-[#BDE0FE]/25">
+              <div class="text-xs font-bold bg-[#2D2A26] text-white inline-block px-2 py-0.5 rounded mb-2">第一部分：第 1–7 段【順敍法】</div>
+              <h4 class="font-bold text-base mb-1">📍 現實（火車開動前：紅磡火車站）</h4>
+              <p class="text-xs text-stone-700 leading-relaxed mb-2">
+                • <b>段意 (1–4)</b>：記述作者和哥哥、弟弟在清明節時帶媽媽回鄉，媽媽在火車站大廳認不出環境，惶惑地嚷着要回家。<br/>
+                • <b>段意 (5–7)</b>：記述哥哥和當醫生的弟弟勸服媽媽離開車站大廳，前往坐火車。
+              </p>
+              <div class="text-xs bg-white p-2 rounded border border-[#2D2A26]">
+                🔗 <b>進入回憶的過渡線索</b>：第 7 段寫媽媽走路時<span class="hl-yellow">「步履細碎，一小步接着一小步往前走」</span>，勾起第 8 段鄉下散步的回憶。
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl border-2 border-[#2D2A26] bg-[#FFCAD4]/35">
+              <div class="text-xs font-bold bg-rose-700 text-white inline-block px-2 py-0.5 rounded mb-2">第二部分：第 8–12 段【插敍法】</div>
+              <h4 class="font-bold text-base mb-1">💭 回憶（昔日在台灣鄉下時）</h4>
+              <p class="text-xs text-stone-700 leading-relaxed mb-2">
+                • <b>段意 (8–12)</b>：作者回憶某次與媽媽在鄉下散步，媽媽因<b>腦萎縮或用藥</b>影響空間感而踩着碎步；回到台灣家中的臥室，媽媽四處張望，<b>不認得自己的家和牆上照片中的兒女</b>。
+              </p>
+              <div class="text-xs bg-white p-2 rounded border border-[#2D2A26]">
+                ⭐ <b>插敍三大作用（3 分必背）</b>：<br/>
+                ① 對上文媽媽嚷着要回家的行為作<b>補充說明</b>，指出她因腦部退化忘記了家和家人；<br/>
+                ② 反映媽媽要回的家難以理解，令作者困惑；<br/>
+                ③ 補充媽媽病徵，<b>加強表達對媽媽的憐惜之情</b>。
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl border-2 border-[#2D2A26] bg-[#B8F2E6]/35">
+              <div class="text-xs font-bold bg-[#2D2A26] text-white inline-block px-2 py-0.5 rounded mb-2">第三部分：第 13–17 段【順敍法】</div>
+              <h4 class="font-bold text-base mb-1">🚂 現實（火車開動後：車廂內）</h4>
+              <p class="text-xs text-stone-700 leading-relaxed mb-2">
+                • <b>段意 (13–15)</b>：火車開動（用電影膠捲<span class="hl-yellow">「快速倒帶」</span>比喻從回憶拉回現實），媽媽不安哭訴要回家，作者緊抱她給予溫暖。<br/>
+                • <b>段意 (16–17)</b>：作者終於明白媽媽要回的家不是一個空間，而是<b>往昔一段美好的時光</b>，可惜她無法回到過去。
+              </p>
+              <div class="text-xs bg-white p-2 rounded border border-[#2D2A26]">
+                ⏳ <b>「時光機器」比喻（第 17 段）</b>：形容媽媽以為仍身處過去的美好時光，實際卻身處現在，再也找不到回程車回到過去，抒發作者對母親的憐惜與深層悲傷。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="sketch-box p-4">
+            <h3 class="font-bold text-base border-b-2 border-[#2D2A26] pb-2 mb-3">📋 必考表一：三個場景中媽媽的表現（課本 P.1.32）</h3>
+            <table class="w-full text-xs border-collapse border border-[#2D2A26]">
+              <thead>
+                <tr class="bg-[#FFE680]">
+                  <th class="border border-[#2D2A26] p-2">段落</th>
+                  <th class="border border-[#2D2A26] p-2">場景</th>
+                  <th class="border border-[#2D2A26] p-2">媽媽的表現</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">第 4 段</td>
+                  <td class="border border-[#2D2A26] p-2">香港紅磡火車站大廳</td>
+                  <td class="border border-[#2D2A26] p-2">媽媽表現<span class="hl-yellow">惶惑</span>，不認得那是甚麼地方，嚷着要回家。</td>
+                </tr>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">第 10 段</td>
+                  <td class="border border-[#2D2A26] p-2"><span class="hl-mint">台灣家中的臥室</span></td>
+                  <td class="border border-[#2D2A26] p-2">媽媽四處張望，神色<span class="hl-yellow">倉皇</span>，不認得那是她的家（也不認得照片中的兒女）。</td>
+                </tr>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">第 14 段</td>
+                  <td class="border border-[#2D2A26] p-2"><span class="hl-mint">行駛中的火車上</span></td>
+                  <td class="border border-[#2D2A26] p-2">媽媽<span class="hl-pink">神情悲悽（眼蓄淚光、聲音悽惻），執意要回家</span>。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sketch-box p-4">
+            <h3 class="font-bold text-base border-b-2 border-[#2D2A26] pb-2 mb-3">🏠 必考表二：「家」的雙重含義對比（課本 P.1.33）</h3>
+            <table class="w-full text-xs border-collapse border border-[#2D2A26]">
+              <thead>
+                <tr class="bg-[#B8F2E6]">
+                  <th class="border border-[#2D2A26] p-2">比較維度</th>
+                  <th class="border border-[#2D2A26] p-2">作者和弟弟所理解的家</th>
+                  <th class="border border-[#2D2A26] p-2">媽媽想回到的家</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">家所在的時間</td>
+                  <td class="border border-[#2D2A26] p-2">現在</td>
+                  <td class="border border-[#2D2A26] p-2"><span class="hl-yellow">往日的一段美好時光</span></td>
+                </tr>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">家所在的空間</td>
+                  <td class="border border-[#2D2A26] p-2"><span class="hl-mint">鄉下</span></td>
+                  <td class="border border-[#2D2A26] p-2"><span class="hl-pink">媽媽的想像中</span></td>
+                </tr>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">家的模樣</td>
+                  <td class="border border-[#2D2A26] p-2">一個實體的家，作者一家人從前居住的地方。</td>
+                  <td class="border border-[#2D2A26] p-2"><span class="hl-yellow">回憶中的家庭生活</span>：孩子在追逐笑鬧，媽媽正在廚房煎魚，丈夫下班回家捂着她的雙眼要她猜是誰。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 課題 3：語文運用 & 文言知識庫 -->
+      <div id="note-content-lang" class="space-y-6 hidden">
+        <div class="sketch-box-sm p-3 bg-[#B8F2E6]/50 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎧</span>
+            <div>
+              <div class="text-sm font-bold">對應課題 Podcast：語文基礎知識及文言知識庫（阿傑、阿欣主持）</div>
+              <div class="text-xs text-stone-600">涵蓋偏正 vs 並列短語、借代 vs 借喻、明引 vs 暗引、虛詞「乃／莫」、時間詞語五大類</div>
+            </div>
+          </div>
+          <button onclick="openPodcastTopic(2)" class="sketch-btn bg-[#FFE680] px-3 py-1 text-xs font-bold">▶️ 前往收聽及看時間軸</button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="sketch-box p-4">
+            <h3 class="font-bold text-lg border-b-2 border-[#2D2A26] pb-2 mb-3">🧩 語法：偏正短語 vs 並列短語 (P.1.42)</h3>
+            <div class="space-y-3 text-sm">
+              <div class="p-3 bg-[#FFE680]/30 rounded border border-[#2D2A26]">
+                <div class="font-bold text-base">1. 偏正短語（口訣：有主次之分，前偏修飾後正）</div>
+                <p class="text-xs text-stone-700 mt-1">由<b>修飾成分（偏）</b>＋<b>中心詞（正）</b>組成，常含「的」、「地」或限制詞。</p>
+                <div class="mt-2 flex flex-wrap gap-1.5 text-xs">
+                  <span class="px-2 py-0.5 bg-white border border-[#2D2A26] rounded">緊緊地擁抱（緊緊修飾擁抱）</span>
+                  <span class="px-2 py-0.5 bg-white border border-[#2D2A26] rounded">一隻細小的蟋蟀</span>
+                  <span class="px-2 py-0.5 bg-[#FFE680] border border-[#2D2A26] rounded font-bold">慷慨解囊 (課本題)</span>
+                  <span class="px-2 py-0.5 bg-[#FFE680] border border-[#2D2A26] rounded font-bold">交通規則 (課本題)</span>
+                  <span class="px-2 py-0.5 bg-[#FFE680] border border-[#2D2A26] rounded font-bold">空前熱烈的迎接 (課本題)</span>
+                  <span class="px-2 py-0.5 bg-[#FFE680] border border-[#2D2A26] rounded font-bold">細細品嘗 (課本題)</span>
+                </div>
+              </div>
+
+              <div class="p-3 bg-[#B8F2E6]/30 rounded border border-[#2D2A26]">
+                <div class="font-bold text-base">2. 並列短語（口訣：平起平坐，地位平等）</div>
+                <p class="text-xs text-stone-700 mt-1">由兩個或多個地位平等的實詞並列構成，彼此<b>沒有修飾與被修飾關係</b>。</p>
+                <div class="mt-2 flex flex-wrap gap-1.5 text-xs">
+                  <span class="px-2 py-0.5 bg-white border border-[#2D2A26] rounded">黯淡無光</span>
+                  <span class="px-2 py-0.5 bg-white border border-[#2D2A26] rounded">潔白嫺靜</span>
+                  <span class="px-2 py-0.5 bg-[#B8F2E6] border border-[#2D2A26] rounded font-bold">五臟六腑 (課本題)</span>
+                  <span class="px-2 py-0.5 bg-[#B8F2E6] border border-[#2D2A26] rounded font-bold">跌跌撞撞 (課本題)</span>
+                  <span class="px-2 py-0.5 bg-[#B8F2E6] border border-[#2D2A26] rounded font-bold">起立鞠躬 (課本題)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sketch-box p-4">
+            <h3 class="font-bold text-lg border-b-2 border-[#2D2A26] pb-2 mb-3">✨ 修辭：借代、引用（明引 vs 暗引）(P.1.43–1.44)</h3>
+            <div class="space-y-3 text-sm">
+              <div class="p-3 bg-[#FFCAD4]/30 rounded border border-[#2D2A26]">
+                <div class="font-bold text-base">1. 借代（⚠️ 區別：借代是「實在關係」，不能加「像」；借喻是「相似關係」）</div>
+                <div class="grid grid-cols-2 gap-1.5 mt-2 text-xs">
+                  <div class="bg-white p-1.5 rounded border border-stone-400">• <b>肩挑</b> ➔ 付出勞力賺錢的人</div>
+                  <div class="bg-white p-1.5 rounded border border-stone-400">• <b>黃口</b> ➔ 雛燕（初生小燕子）</div>
+                  <div class="bg-white p-1.5 rounded border border-stone-400">• <b>烽煙</b> ➔ <span class="hl-yellow">戰火／戰爭</span></div>
+                  <div class="bg-white p-1.5 rounded border border-stone-400">• <b>三秋</b> ➔ <span class="hl-yellow">年（三年）</span></div>
+                  <div class="bg-white p-1.5 rounded border border-stone-400">• <b>大信封</b> ➔ <span class="hl-yellow">解僱信</span></div>
+                  <div class="bg-white p-1.5 rounded border border-stone-400">• <b>帆（孤帆）</b> ➔ <span class="hl-yellow">帆船</span></div>
+                  <div class="bg-white p-1.5 rounded border border-stone-400">• <b>麵包</b> ➔ <span class="hl-yellow">生活所需</span></div>
+                  <div class="bg-white p-1.5 rounded border border-stone-400">• <b>朱門 / 西施</b> ➔ 富貴人家 / 美女</div>
+                </div>
+              </div>
+
+              <div class="p-3 bg-[#BDE0FE]/30 rounded border border-[#2D2A26]">
+                <div class="font-bold text-base">2. 引用（明引 vs 暗引）</div>
+                <p class="text-xs mt-1">• <b>明引</b>：注明出處，一般用引號標示（例：父親教我念朱柏廬《治家格言》：「與肩挑貿易，毋佔便宜。」）</p>
+                <p class="text-xs mt-1">• <b>暗引</b>：不注明出處，不用引號，融入自己文字中（例：千里之行，始於足下。）</p>
+                <div class="mt-2 p-2 bg-white rounded border border-stone-400 text-xs">
+                  <b>課本 P.1.44 必背引文配對：</b><br/>
+                  ① 所謂「<b>巧者不過習者之門</b>」（諺語：只要有恆心練習，再難的技藝也能學會）<br/>
+                  ② 「老陳、老李，<b>寒夜客來茶當酒</b>，我們邊喝邊聊！」（杜耒《寒夜》）<br/>
+                  ③ 古人說：「<b>牡丹，花之富貴者也</b>。」（周敦頤《愛蓮說》）<br/>
+                  ④ 「<b>三人行，必有我師焉</b>。」我們要虛心向身邊的人學習。（《論語》）
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sketch-box p-5">
+          <h3 class="font-bold text-lg border-b-2 border-[#2D2A26] pb-2 mb-4">🏛️ 單元一文言知識庫：虛詞「乃、莫」及表示時間的詞語 (P.1.14–1.16)</h3>
+          <div class="grid md:grid-cols-2 gap-4 mb-4">
+            <div class="p-3.5 rounded-xl border-2 border-[#2D2A26] bg-[#FBF8F1]">
+              <h4 class="font-bold text-base mb-2">🔹 虛詞「乃」的三種用法</h4>
+              <ul class="text-xs space-y-2 leading-relaxed">
+                <li>1. <b>順承關係</b>（譯為：<span class="hl-yellow">就、於是、才、然後</span>）<br/>
+                  • 例：《孟嘗君列傳》「已後孟嘗君出，<b>乃</b>還。」（<b>就</b>）<br/>
+                  • 例：《賣油翁》「<b>乃</b>取一葫蘆置於地」（<b>於是</b>）</li>
+                <li>2. <b>轉折關係</b>（譯為：<span class="hl-pink">卻、竟然</span>）<br/>
+                  • 例：《桃花源記》「<b>乃</b>不知有漢，無論魏、晉。」（<b>竟然</b>）<br/>
+                  • 例：《御人之妻》「今子長八尺，<b>乃</b>為人僕御」（<b>卻</b>）</li>
+                <li>3. <b>判斷句中表示確認</b>（譯為：<span class="hl-mint">是、就是</span>）<br/>
+                  • 例：《楊修之死》「此<b>乃</b>楊修之所教也。」（<b>是</b>）<br/>
+                  • 例：《桑中生李》「此有何神？<b>乃</b>我所種耳。」（<b>是</b>）</li>
+              </ul>
+            </div>
+
+            <div class="p-3.5 rounded-xl border-2 border-[#2D2A26] bg-[#FBF8F1]">
+              <h4 class="font-bold text-base mb-2">🔸 虛詞「莫」的兩種用法</h4>
+              <ul class="text-xs space-y-2 leading-relaxed">
+                <li>1. <b>作代詞</b>（相當於：<span class="hl-yellow">沒有誰、沒有甚麼</span>）<br/>
+                  • 例：《孟嘗君列傳》「遍問客，<b>莫</b>能對。」（<b>沒有誰</b>）<br/>
+                  • 例：《韓非子》「天下<b>莫</b>若也。」（<b>沒有甚麼</b>）<br/>
+                  • 例：《狂泉》「火艾針藥，<b>莫</b>不畢具。」（<b>沒有甚麼</b>）<br/>
+                  • 例：《世說新語》「元禮及賓客<b>莫</b>不奇之。」（<b>沒有誰</b>）</li>
+                <li>2. <b>作副詞，表示否定</b>（相當於：<span class="hl-pink">不、不要</span>）<br/>
+                  • 例：《韓非子》「非賢聖<b>莫</b>能聽」（<b>不</b>）<br/>
+                  • 例：《廣笑府》「一錢<b>莫</b>救。」（<b>不要</b>）<br/>
+                  • 例：《孔雀東南飛》「嬉戲<b>莫</b>相忘。」（<b>不要</b>）</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse border border-[#2D2A26]">
+              <thead>
+                <tr class="bg-[#FFE680]">
+                  <th class="border border-[#2D2A26] p-2 text-left">時間類別</th>
+                  <th class="border border-[#2D2A26] p-2 text-left">常見文言詞語</th>
+                  <th class="border border-[#2D2A26] p-2 text-left">白話文解釋</th>
+                  <th class="border border-[#2D2A26] p-2 text-left">課本必考例句 (P.1.15–1.16)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">1. 已經／曾經發生（過去）</td>
+                  <td class="border border-[#2D2A26] p-2 font-bold">既、已、始、嘗、昔、曾、向</td>
+                  <td class="border border-[#2D2A26] p-2">已經、當初、曾經、從前</td>
+                  <td class="border border-[#2D2A26] p-2">• <b>始</b>孟嘗君列此二人於賓客（<b>當初</b>）<br/>• <b>昔</b>有一國，國中一水（<b>從前</b>）<br/>• 求之<b>已</b>去（<b>已經</b>）<br/>• 操<b>嘗</b>造花園一所（<b>曾經</b>）</td>
+                </tr>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">2. 正在進行（現在）</td>
+                  <td class="border border-[#2D2A26] p-2 font-bold">正、方、適</td>
+                  <td class="border border-[#2D2A26] p-2">正在、適逢、剛剛</td>
+                  <td class="border border-[#2D2A26] p-2">• 余年幼<b>方</b>出神（<b>正／正在</b>）<br/>• <b>適</b>瞎子夫婦同行（<b>適逢／恰好</b>）</td>
+                </tr>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">3. 將要發生（將來）</td>
+                  <td class="border border-[#2D2A26] p-2 font-bold">將、且、行將</td>
+                  <td class="border border-[#2D2A26] p-2">快要、將要、即將</td>
+                  <td class="border border-[#2D2A26] p-2">• 日<b>將</b>落時，東方蒼蒼涼涼（<b>即將</b>）</td>
+                </tr>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">4. 很短暫的時間</td>
+                  <td class="border border-[#2D2A26] p-2 font-bold">俄、俄而、須臾、食頃、頃刻、未幾</td>
+                  <td class="border border-[#2D2A26] p-2">一會兒、不久、片刻</td>
+                  <td class="border border-[#2D2A26] p-2">• 出如<b>食頃</b>，秦追果至關（<b>不久／一頓飯時間</b>）<br/>• <b>須臾</b>十來往，猶恐巢中飢（<b>一會兒</b>）</td>
+                </tr>
+                <tr>
+                  <td class="border border-[#2D2A26] p-2 font-bold">5. 動作很快／時間終止</td>
+                  <td class="border border-[#2D2A26] p-2 font-bold">倏、遽、亟、即 ／ 竟、卒</td>
+                  <td class="border border-[#2D2A26] p-2">很快、立即、急忙 ／ 終於</td>
+                  <td class="border border-[#2D2A26] p-2">• 孟嘗君得出，<b>即</b>馳去（<b>立即</b>）<br/>• 見有蟲伏棘根，<b>遽</b>撲之（<b>急忙</b>）<br/>• <b>卒</b>此二人拔之（<b>終於</b>）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 課題 4：《續子不語．鬼狀》筆記內容 -->
+      <div id="note-content-ghost" class="space-y-6 hidden">
+        <div class="sketch-box-sm p-3 bg-[#E2CFEA]/60 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎧</span>
+            <div>
+              <div class="text-sm font-bold">對應課題 Podcast：文言篇章練習(一)《續子不語．鬼狀》（阿欣、阿傑主持）</div>
+              <div class="text-xs text-stone-600">涵蓋工作紙 3 個必考字詞、2 句語譯、C→B→E→D→A→F 排序、插敍作用及判斷題第 3 題陷阱</div>
+            </div>
+          </div>
+          <button onclick="openPodcastTopic(3)" class="sketch-btn bg-[#FFE680] px-3 py-1 text-xs font-bold">▶️ 前往收聽及看時間軸</button>
+        </div>
+
+        <div class="sketch-box p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#2D2A26] pb-3 mb-4">
+            <div>
+              <h3 class="font-bold text-lg">👻《續子不語．鬼狀》（袁枚）原文與白話語譯對照</h3>
+              <p class="text-xs text-stone-600">工作紙必考字詞與語譯句已用螢光筆標示</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="setGhostReadMode('both')" id="ghost-mode-both" class="sketch-btn active-tab bg-[#FFE680] px-2.5 py-1 text-xs font-bold">雙語對照</button>
+              <button onclick="setGhostReadMode('classical')" id="ghost-mode-classical" class="sketch-btn bg-white px-2.5 py-1 text-xs font-bold">只看原文</button>
+              <button onclick="setGhostReadMode('modern')" id="ghost-mode-modern" class="sketch-btn bg-white px-2.5 py-1 text-xs font-bold">只看語譯</button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-3.5 rounded-xl border-2 border-[#2D2A26] bg-[#FBF8F1]">
+              <div class="text-xs font-bold bg-[#2D2A26] text-white inline-block px-2 py-0.5 rounded mb-2">第一部分：鮑公收鬼狀與拘捕審訊【順敍主線】</div>
+              <p class="ghost-classical text-base leading-relaxed mb-2 font-medium">
+                河南祥符縣署，事務最繁。各州縣案件凡申詳覆審者，皆委辦焉。訟者自具狀，雖日為常，而審查無期，反致耽擱。縣令鮑公勤於政事。一夕，收呈詞一束，未暇細閱，付幕友批發。明日，幕友問：「某處命案，須往驗否？」公曰：「未見稟報，何得有此？」<span class="hl-pink" title="工作紙必考語譯第1句">索狀觀之，則是謀殺親夫狀也。</span>內載姦夫姓名，控者自稱雙目失明之瞎子，於某處被害。公屈指計之，此案距今已十六年矣。公訝曰：「<span class="hl-yellow" title="MC必考：鮑公覺得奇怪的原因">案懸十六載，今始控告，事殊可怪！</span>」遂將群狀一一批發，獨留此狀不發。屆放告之期，公坐堂上親自點名，並無瞎子投狀。及暮檢閱，則瞎子之狀又在其中。公問群吏：「汝等識劉順乎？」僉曰：「有之，現充臬司廚役。」公赴司<span class="hl-mint" title="請：要求（必考字詞）">請</span>拘兇犯，臬司發交審訊，劉順一訊即伏。
+              </p>
+              <p class="ghost-modern text-sm text-stone-700 bg-white p-2.5 rounded border border-stone-300 leading-relaxed">
+                <b>【白話語譯】</b>河南祥符縣衙門事務最繁重。各州縣凡是申報需要覆審的案件，都委託這裏辦理。訴訟人自己準備狀紙，雖然每天常被接收，但因審查無期限，反而耽擱。縣令鮑公勤於政事。一天傍晚，他收到一束狀紙，沒空細看便交給幕僚批示發落。第二天，幕僚問：「某處發生命案，需要前往查驗嗎？」鮑公說：「沒見到有人稟報，怎會有這事？」<b>把狀紙拿過來看，原來是一件謀殺親夫的案件。</b>狀紙內寫明姦夫姓名，上訴人自稱是雙目失明的瞎子，在某處被殺。鮑公屈指一算，這宗命案距今已經十六年了。鮑公驚訝地說：「<b>案件擱置了十六年，現在才來控告，事情非常奇怪！</b>」於是把其他狀紙一一批發，唯獨留下這份狀紙不批。到了接收狀紙的日子，鮑公坐在堂上親自點名，根本沒有瞎子來投狀。到了傍晚查閱狀紙時，瞎子的狀紙卻又在裏面。鮑公問官吏：「你們認識劉順嗎？」眾人回答：「有這個人，現在在臬司衙門擔任廚師。」鮑公前往臬司<b>要求</b>拘捕兇犯，臬司把劉順交出審訊，劉順一經審訊便供認不諱。
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl border-2 border-[#2D2A26] bg-[#FBF8F1]">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold bg-rose-700 text-white inline-block px-2 py-0.5 rounded">第二部分：追述十六年前謀殺經過【插敍部分：選項 B、C、E】</span>
+                <span class="text-xs font-bold text-rose-800">⚠️ 注意「偽作逃荒者...」必考語譯及「劉順充當廚師」判斷題陷阱</span>
+              </div>
+              <p class="ghost-classical text-base leading-relaxed mb-2 font-medium">
+                先是，劉順本無賴，在城外河口負人渡水為生。適瞎子夫婦同行，見其妻頗有姿色，遂萌邪念。負其妻渡河時，戲之曰：「汝嫁瞎子，焉能終身？苟不棄，願與汝偕老。」妻心動，遂與劉順誘瞎子入林休息，以裹腳布勒斃，掘坎埋之，結為夫婦。<span class="hl-pink" title="工作紙必考語譯第2句">偽作逃荒者之外縣雇田於巨紳家，遂學烹飪，頗有所積。</span>乃<span class="hl-mint" title="挈：帶領（必考字詞）">挈</span>妻入汴城，<span class="hl-mint" title="充：擔任（必考字詞）">充</span>臬司廚役。公廉得其實，往掘其屍驗之，屍猶未腐，傷痕宛然，遂置劉夫婦於法。
+              </p>
+              <p class="ghost-modern text-sm text-stone-700 bg-white p-2.5 rounded border border-stone-300 leading-relaxed">
+                <b>【白話語譯】</b>原來在此之前，劉順本是個無賴，在城外河口靠背人渡河維生。恰好遇到瞎子夫婦同行，見瞎子的妻子頗有姿色，便萌生邪念。背她渡河時調戲她說：「你嫁給瞎子，怎能過一輩子？如果不嫌棄，我願與你白頭偕老。」瞎子妻子心動，便與劉順引誘瞎子到樹林休息，用裹腳布把他勒死，挖坑埋葬，結為夫婦。<b>（他們）裝成逃荒的人來到外縣為大戶人家耕種，後來（劉順）學了烹飪，存下了不少積蓄。</b>於是<b>帶領</b>妻子進入汴城，<b>擔任</b>臬司衙門的廚師。鮑公查清真相，前往挖掘屍體檢驗，屍體還未腐爛，傷痕清晰可見，於是將劉順夫婦處死。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sketch-box p-5 bg-[#FFFDF9]">
+          <h3 class="font-bold text-lg border-b-2 border-[#2D2A26] pb-2 mb-3">💯《續子不語．鬼狀》學校工作紙必考題標準答案</h3>
+          <div class="grid md:grid-cols-2 gap-4 text-sm">
+            <div class="space-y-2.5">
+              <div class="p-3 bg-[#FFE680]/35 rounded border border-[#2D2A26]">
+                <div class="font-bold">1. 字詞解釋（必須寫準確字眼）</div>
+                <ul class="mt-1 space-y-1 text-xs">
+                  <li>• 公赴司<b>請</b>拘兇犯 ➔ <b>請</b>：<span class="hl-yellow">要求</span>（切勿寫「請客／請求」）</li>
+                  <li>• 乃<b>挈</b>妻入汴城 ➔ <b>挈</b>：<span class="hl-yellow">帶領</span></li>
+                  <li>• <b>充</b>臬司廚役 ➔ <b>充</b>：<span class="hl-yellow">擔任</span></li>
+                </ul>
+              </div>
+              <div class="p-3 bg-[#FFCAD4]/35 rounded border border-[#2D2A26]">
+                <div class="font-bold">2. 重點句子語譯（每句 2 分）</div>
+                <p class="text-xs mt-1">• <b>「索狀觀之，則是謀殺親夫狀也。」</b><br/>
+                ➔ <span class="hl-pink">把狀紙拿過來看，原來是一件謀殺親夫的案件。</span>（索＝拿／索取；則是＝原來是）</p>
+                <p class="text-xs mt-1.5">• <b>「偽作逃荒者之外縣雇田於巨紳家，遂學烹飪，頗有所積。」</b><br/>
+                ➔ <span class="hl-pink">（他們）裝成逃荒的人來到外縣為大戶人家耕種，後來（劉順）學了烹飪，存下了不少積蓄。</span></p>
+              </div>
+              <div class="p-3 bg-[#BDE0FE]/35 rounded border border-[#2D2A26]">
+                <div class="font-bold">3. 選擇題與判斷題（注意第 3 題陷阱！）</div>
+                <p class="text-xs mt-1">• 鮑公一開始為甚麼認為瞎子的案件很奇怪？ ➔ <b>B（因為這種案件擱下了十六年）</b></p>
+                <p class="text-xs mt-1">• 判斷 (1) 呈給鮑公的狀子中指劉順是姦夫 ➔ <span class="hl-mint">正確</span></p>
+                <p class="text-xs mt-1">• 判斷 (2) 瞎子的妻子是殺害瞎子的共犯 ➔ <span class="hl-mint">正確</span></p>
+                <p class="text-xs mt-1">• 判斷 (3) 劉順充當廚師以掩飾身份 ➔ <span class="hl-pink">錯誤</span>（學烹飪當廚師純屬謀生手段，文中並無說為了掩飾身份！）</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="p-3 bg-[#B8F2E6]/35 rounded border border-[#2D2A26]">
+                <div class="font-bold">4. 時間順敍排列與記敍方法</div>
+                <p class="text-xs mt-1">
+                  • <b>按事情發生先後排列</b>：<br/>
+                  <b>C</b>（瞎子跟妻子到河口渡河）➔ <b>B</b>（劉順看上瞎子貌美的妻子）➔ <b>E</b>（瞎子妻和劉順合力殺害瞎子）➔ <b>D</b>（瞎子向鮑公投狀子）➔ <b>A</b>（劉順承認殺害瞎子）➔ <b>F</b>（衙役到墓地挖屍驗證）<br/>
+                  口訣：<span class="hl-yellow">C ➔ B ➔ E ➔ D ➔ A ➔ F</span>（注意 D 排第四，因死後 16 年才投狀！）
+                </p>
+                <p class="text-xs mt-1.5">• <b>本文主要記敍方法</b>：<span class="hl-mint">順敍法</span></p>
+                <p class="text-xs mt-1">• <b>屬於插敍的內容</b>：<span class="hl-pink">B、C、E</span></p>
+              </div>
+              <div class="p-3 bg-amber-50 rounded border border-[#2D2A26]">
+                <div class="font-bold">5. 插敍三大作用（3 分必背）及第三人稱好處</div>
+                <p class="text-xs mt-1">
+                  <b>插敍作用：</b><br/>
+                  ① <span class="hl-yellow">補充了瞎子遇害的原因和經過</span>；<br/>
+                  ② <span class="hl-yellow">說明了案件的真相，解除了讀者的疑團</span>；<br/>
+                  ③ <span class="hl-yellow">使瞎子訴狀的故事情節更曲折，加強文章的吸引力</span>。
+                </p>
+                <p class="text-xs mt-1.5">
+                  <b>第三人稱好處：</b>以旁觀者的角度敘述，可以<span class="hl-mint">自由地表達人物的內心世界，和敘述事情的來龍去脈</span>。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模組 2：必背重點默寫區 ==================== -->
+    <section id="section-cloze" class="space-y-6 hidden">
+      <div class="sketch-box p-5 bg-[#FFFDF9]">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#2D2A26] pb-3 mb-4">
+          <div>
+            <h2 class="text-xl font-bold">🖍️ 必背重點默寫卡（主旨・段意・插敍作用・比較題）</h2>
+            <p class="text-xs text-stone-600">開啟「遮蓋關鍵字」後，點擊塗黑位置即可單獨翻開核對，適合考前衝刺背書！</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="toggleAllCloze(true)" class="sketch-btn bg-[#2D2A26] text-white px-3.5 py-1.5 text-xs font-bold">🙈 一鍵遮蓋所有關鍵字</button>
+            <button onclick="toggleAllCloze(false)" class="sketch-btn bg-[#FFE680] px-3.5 py-1.5 text-xs font-bold">👀 顯示全部答案</button>
+          </div>
+        </div>
+
+        <div id="cloze-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 模組 3：字詞與文言對譯閃卡 ==================== -->
+    <section id="section-flashcards" class="space-y-6 hidden">
+      <div class="sketch-box p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#2D2A26] pb-3 mb-4">
+          <div>
+            <h2 class="text-xl font-bold">🗂️ 文言字詞、語譯及語文基礎 Flashcards</h2>
+            <p class="text-xs text-stone-600">點擊卡片即可 3D 翻轉查看標準解釋與課文原句，標記「未熟」可集中重溫</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="fc-filter-bar">
+            <button onclick="filterFlashcards('all')" data-fc="all" class="sketch-btn active-tab bg-[#FFE680] px-3 py-1 text-xs font-bold">全部閃卡</button>
+            <button onclick="filterFlashcards('meng')" data-fc="meng" class="sketch-btn bg-white px-3 py-1 text-xs font-bold">《孟嘗君列傳》</button>
+            <button onclick="filterFlashcards('home')" data-fc="home" class="sketch-btn bg-white px-3 py-1 text-xs font-bold">《回家》</button>
+            <button onclick="filterFlashcards('lang')" data-fc="lang" class="sketch-btn bg-white px-3 py-1 text-xs font-bold">語文＆文言庫</button>
+            <button onclick="filterFlashcards('ghost')" data-fc="ghost" class="sketch-btn bg-white px-3 py-1 text-xs font-bold">《續子不語．鬼狀》</button>
+            <button onclick="filterFlashcards('review')" data-fc="review" class="sketch-btn bg-[#FFCAD4] px-3 py-1 text-xs font-bold">📌 待重溫 (<span id="fc-review-count">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="max-w-xl mx-auto my-4">
+          <div class="flex items-center justify-between text-xs font-bold text-stone-600 mb-2">
+            <span id="fc-progress-text">第 1 / 30 張</span>
+            <span id="fc-topic-badge" class="px-2 py-0.5 bg-[#BDE0FE] border border-[#2D2A26] rounded">課題</span>
+          </div>
+
+          <div class="perspective-1000" onclick="flipCurrentCard()">
+            <div id="fc-card-inner" class="flip-card-inner cursor-pointer">
+              <div class="flip-card-front sketch-box p-6 flex flex-col items-center justify-center text-center bg-[#FFFDF9]">
+                <span id="fc-front-tag" class="text-xs px-2.5 py-0.5 bg-[#FFE680] border border-[#2D2A26] rounded-full font-bold mb-3">文言字詞</span>
+                <h3 id="fc-front-title" class="text-2xl md:text-3xl font-bold mb-3">載入中...</h3>
+                <p id="fc-front-context" class="text-sm text-stone-600 bg-[#FBF8F1] px-3 py-2 rounded border border-dashed border-stone-400"></p>
+                <div class="mt-5 text-xs text-stone-400 font-bold">👆 點擊卡片翻看答案</div>
+              </div>
+              <div class="flip-card-back sketch-box p-6 flex flex-col items-center justify-center text-center bg-[#B8F2E6]/25">
+                <span class="text-xs px-2.5 py-0.5 bg-[#2D2A26] text-white rounded-full font-bold mb-2">標準答案與解析</span>
+                <div id="fc-back-answer" class="text-xl md:text-2xl font-bold text-rose-800 mb-3"></div>
+                <p id="fc-back-detail" class="text-sm text-stone-700 leading-relaxed bg-white p-3 rounded border border-[#2D2A26]"></p>
+                <div class="mt-4 text-xs text-stone-500">👆 再次點擊翻回正面</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-5">
+            <button onclick="prevFlashcard()" class="sketch-btn bg-white px-4 py-2 text-sm font-bold">⬅️ 上一張</button>
+            <div class="flex gap-2">
+              <button onclick="markFlashcardStatus('known')" class="sketch-btn bg-[#B8F2E6] px-3.5 py-2 text-xs font-bold">✅ 已識</button>
+              <button onclick="markFlashcardStatus('review')" class="sketch-btn bg-[#FFCAD4] px-3.5 py-2 text-xs font-bold">📌 未熟（加入重溫）</button>
+              <button onclick="shuffleFlashcards()" class="sketch-btn bg-[#FFE680] px-3 py-2 text-xs font-bold">🔀 隨機洗牌</button>
+            </div>
+            <button onclick="nextFlashcard()" class="sketch-btn bg-white px-4 py-2 text-sm font-bold">下一張 ➡️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模組 4：Podcast 隨身聽專區 ==================== -->
+    <section id="section-podcast" class="space-y-6 hidden">
+      <div class="sketch-box p-5">
+        <div class="border-b-2 border-[#2D2A26] pb-3 mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold">🎧 溫習 Podcast 隨身聽（對應 4 大 UT 課題）</h2>
+            <p class="text-xs text-stone-600">自動支援原本檔名或簡短檔名（`ep1.mp3`～`ep4.mp3`），亦可點擊「📂 選擇本地 MP3 檔案」手動載入音訊並點擊時間軸跳轉。</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs font-bold">
+            <span>播放倍速：</span>
+            <button onclick="setAudioSpeed(1)" class="sketch-btn bg-[#FFE680] px-2 py-0.5" id="speed-1">1.0x</button>
+            <button onclick="setAudioSpeed(1.25)" class="sketch-btn bg-white px-2 py-0.5" id="speed-1.25">1.25x</button>
+            <button onclick="setAudioSpeed(1.5)" class="sketch-btn bg-white px-2 py-0.5" id="speed-1.5">1.5x</button>
+          </div>
+        </div>
+
+        <div id="podcast-list" class="grid md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 模組 5：互動溫習題庫 ==================== -->
+    <section id="section-quiz" class="space-y-6 hidden">
+      <div id="quiz-setup-panel" class="sketch-box p-5">
+        <div class="border-b-2 border-[#2D2A26] pb-3 mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold">✏️ 自訂互動溫習測驗（By Topics ＆ By 題型）</h2>
+            <p class="text-xs text-stone-600">自由勾選要溫習的課題、題型及題目數量，系統會即時從 62 道 UT 精選題庫中抽題組卷！</p>
+          </div>
+          <span class="text-xs bg-[#FFE680] px-3 py-1 border border-[#2D2A26] rounded-full font-bold">目前符合篩選題庫：<span id="matching-pool-count">62</span> 題</span>
+        </div>
+
+        <div class="mb-5">
+          <div class="flex items-center justify-between mb-2">
+            <label class="font-bold text-sm">1️⃣ 選擇溫習課題（By Topics，可多選）：</label>
+            <div class="flex gap-2 text-xs">
+              <button onclick="toggleAllTopics(true)" class="underline font-bold">全選課題</button>
+              <span>|</span>
+              <button onclick="toggleAllTopics(false)" class="underline text-stone-500">清空</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5" id="quiz-topic-filters">
+            <label class="sketch-box-sm p-2.5 flex items-center gap-2 cursor-pointer bg-[#FFE680]/40">
+              <input type="checkbox" value="meng" checked onchange="updateMatchingCount()" class="w-4 h-4 accent-[#2D2A26]" />
+              <span class="text-sm font-bold">📜《孟嘗君列傳》(含比較閱讀)</span>
+            </label>
+            <label class="sketch-box-sm p-2.5 flex items-center gap-2 cursor-pointer bg-[#FFCAD4]/40">
+              <input type="checkbox" value="home" checked onchange="updateMatchingCount()" class="w-4 h-4 accent-[#2D2A26]" />
+              <span class="text-sm font-bold">🚂《回家》龍應台</span>
+            </label>
+            <label class="sketch-box-sm p-2.5 flex items-center gap-2 cursor-pointer bg-[#B8F2E6]/40">
+              <input type="checkbox" value="usage" checked onchange="updateMatchingCount()" class="w-4 h-4 accent-[#2D2A26]" />
+              <span class="text-sm font-bold">🧩 語文運用 (短語/借代/引用)</span>
+            </label>
+            <label class="sketch-box-sm p-2.5 flex items-center gap-2 cursor-pointer bg-[#BDE0FE]/40">
+              <input type="checkbox" value="classical_kb" checked onchange="updateMatchingCount()" class="w-4 h-4 accent-[#2D2A26]" />
+              <span class="text-sm font-bold">🏛️ 文言知識庫 (乃/莫/時間詞)</span>
+            </label>
+            <label class="sketch-box-sm p-2.5 flex items-center gap-2 cursor-pointer bg-[#E2CFEA]/40">
+              <input type="checkbox" value="ghost" checked onchange="updateMatchingCount()" class="w-4 h-4 accent-[#2D2A26]" />
+              <span class="text-sm font-bold">👻《續子不語．鬼狀》練習(一)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <div class="flex items-center justify-between mb-2">
+            <label class="font-bold text-sm">2️⃣ 選擇題型（By Question Types，可多選）：</label>
+            <div class="flex gap-2 text-xs">
+              <button onclick="toggleAllTypes(true)" class="underline font-bold">全選題型</button>
+              <span>|</span>
+              <button onclick="toggleAllTypes(false)" class="underline text-stone-500">清空</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2" id="quiz-type-filters">
+            <label class="sketch-box-sm p-2 flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="mc" checked onchange="updateMatchingCount()" class="w-4 h-4 accent-[#2D2A26]" />
+              <span class="text-xs font-bold">🔘 選擇題 (MC)</span>
+            </label>
+            <label class="sketch-box-sm p-2 flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="fill" checked onchange="updateMatchingCount()" class="w-4 h-4 accent-[#2D2A26]" />
+              <span class="text-xs font-bold">✏️ 填充題 (Fill-in)</span>
+            </label>
+            <label class="sketch-box-sm p-2 flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="tf" checked onchange="updateMatchingCount()" class="w-4 h-4 accent-[#2D2A26]" />
+              <span class="text-xs font-bold">⚖️ 三式判斷題 (T/F/無從)</span>
+            </label>
+            <label class="sketch-box-sm p-2 flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="order" checked onchange="updateMatchingCount()" class="w-4 h-4 accent-[#2D2A26]" />
+              <span class="text-xs font-bold">🔢 事件先後排序題</span>
+            </label>
+            <label class="sketch-box-sm p-2 flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="trans" checked onchange="updateMatchingCount()" class="w-4 h-4 accent-[#2D2A26]" />
+              <span class="text-xs font-bold">📜 字詞解釋＆句子語譯</span>
+            </label>
+            <label class="sketch-box-sm p-2 flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="shortq" checked onchange="updateMatchingCount()" class="w-4 h-4 accent-[#2D2A26]" />
+              <span class="text-xs font-bold">💬 短答題 (Short Q)</span>
+            </label>
+            <label class="sketch-box-sm p-2 flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="longq" checked onchange="updateMatchingCount()" class="w-4 h-4 accent-[#2D2A26]" />
+              <span class="text-xs font-bold">📝 長問答＆比較題 (Long Q)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <label class="font-bold text-sm block mb-2">3️⃣ 選擇題目數目：</label>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="selectQuizCount(10)" id="qcount-10" class="sketch-btn bg-white px-4 py-1.5 text-sm font-bold">10 題</button>
+            <button onclick="selectQuizCount(15)" id="qcount-15" class="sketch-btn active-tab bg-[#FFE680] px-4 py-1.5 text-sm font-bold">15 題</button>
+            <button onclick="selectQuizCount(20)" id="qcount-20" class="sketch-btn bg-white px-4 py-1.5 text-sm font-bold">20 題</button>
+            <button onclick="selectQuizCount('all')" id="qcount-all" class="sketch-btn bg-white px-4 py-1.5 text-sm font-bold">全部符合題目</button>
+            <div class="flex items-center gap-1.5 bg-white px-3 py-1 border-2 border-[#2D2A26] rounded-xl">
+              <span class="text-xs font-bold">自訂題數：</span>
+              <input type="number" id="custom-qcount-input" min="1" max="100" placeholder="例如 12" oninput="selectQuizCount('custom')" class="w-16 text-sm font-bold border-b border-[#2D2A26] focus:outline-none text-center" />
+            </div>
+          </div>
+        </div>
+
+        <div id="quiz-setup-warning" class="hidden mb-3 p-2.5 bg-rose-100 border border-rose-400 text-rose-800 text-xs font-bold rounded"></div>
+
+        <button onclick="startQuiz(false)" class="sketch-btn bg-[#B8F2E6] w-full py-3 text-base font-bold flex items-center justify-center gap-2">
+          <span>🚀 開始互動溫習測驗</span>
+        </button>
+      </div>
+
+      <div id="quiz-active-panel" class="space-y-4 hidden">
+        <div class="sketch-box p-4 flex flex-wrap items-center justify-between gap-2 bg-[#FFFDF9]">
+          <div class="flex items-center gap-3">
+            <button onclick="backToQuizSetup()" class="sketch-btn bg-white px-3 py-1 text-xs font-bold">⬅️ 返回篩選設定</button>
+            <span id="quiz-progress-label" class="text-sm font-bold">進度：1 / 15</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="quiz-score-live" class="text-xs px-2.5 py-1 bg-[#FFE680] border border-[#2D2A26] rounded-full font-bold">得分：0</span>
+          </div>
+        </div>
+
+        <div id="quiz-question-card" class="sketch-box p-5 bg-[#FFFDF9]"></div>
+
+        <div class="flex items-center justify-between gap-3">
+          <button onclick="prevQuizQuestion()" id="btn-prev-q" class="sketch-btn bg-white px-4 py-2 text-sm font-bold">⬅️ 上一題</button>
+          <button onclick="finishQuizSummary()" class="sketch-btn bg-[#FFE680] px-4 py-2 text-sm font-bold">📊 查看成績單總結</button>
+          <button onclick="nextQuizQuestion()" id="btn-next-q" class="sketch-btn bg-[#B8F2E6] px-4 py-2 text-sm font-bold">下一題 ➡️</button>
+        </div>
+      </div>
+
+      <div id="quiz-summary-panel" class="sketch-box p-6 text-center space-y-4 hidden">
+        <div class="text-4xl">🎉</div>
+        <h3 class="text-2xl font-bold">溫習測驗完成！</h3>
+        <p id="quiz-final-score-text" class="text-lg font-bold text-rose-800"></p>
+        <p class="text-xs text-stone-600">所有答錯或未滿分的題目已自動收錄進「📓 錯題本」，方便你考前針對弱項重溫！</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="backToQuizSetup()" class="sketch-btn bg-[#FFE680] px-5 py-2 text-sm font-bold">🔄 重新組卷練習</button>
+          <button onclick="switchMainTab('mistakes')" class="sketch-btn bg-[#FFCAD4] px-5 py-2 text-sm font-bold">📓 查看錯題本</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模組 6：錯題本 ==================== -->
+    <section id="section-mistakes" class="space-y-6 hidden">
+      <div class="sketch-box p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#2D2A26] pb-3 mb-4">
+          <div>
+            <h2 class="text-xl font-bold">📓 個人專屬錯題本 (Mistake Notebook)</h2>
+            <p class="text-xs text-stone-600">自動記錄測驗答錯題目及你手動收藏的星號題目（自動儲存在瀏覽器中）</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="startQuiz(true)" class="sketch-btn bg-[#B8F2E6] px-3.5 py-1.5 text-xs font-bold">🎯 錯題重溫測驗（只抽錯題重測）</button>
+            <button onclick="clearAllMistakes()" class="sketch-btn bg-white px-3 py-1.5 text-xs font-bold text-rose-700">🗑️ 清空錯題本</button>
+          </div>
+        </div>
+
+        <div id="mistakes-list-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // 一鍵匯出當前 HTML 檔案功能
+    function downloadSelfHtml() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "s2_chinese_ut_review.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    const clozeData = [
+      {
+        topic: "《孟嘗君列傳》",
+        badgeColor: "bg-[#FFE680]",
+        title: "課文主旨（必背滿分字眼）",
+        content: "本文記敍孟嘗君獲秦昭王任命為[[秦相]]，但昭王聽信[[臣下進言]]，以為孟嘗君會[[危害秦國]]，打算殺害孟嘗君；孟嘗君得到能作[[「狗盜」和「雞鳴」]]的兩個賓客幫助，得以脫險，藉此表現孟嘗君[[招納賢士，不論出身的胸襟]]。"
+      },
+      {
+        topic: "《孟嘗君列傳》",
+        badgeColor: "bg-[#FFE680]",
+        title: "三段段落大意（10分必考題）",
+        content: "• <b>第 1 段</b>：記述孟嘗君被任命為[[宰相]]，後來秦昭王擔心孟嘗君會危害秦國，[[圖謀殺害他]]；孟嘗君派人向昭王的[[寵妾]]求救，她要求孟嘗君以[[狐白裘]]作為求情條件，而孟嘗君的唯一一件狐白裘[[已獻給昭王]]。<br/>• <b>第 2 段</b>：記述能作[[「狗盜」]]的賓客偷回狐白裘，寵妾獲得狐白裘後向昭王說情，[[孟嘗君獲釋，並迅速逃走]]；後來昭王感到後悔，[[派人追捕他]]。能作[[「雞鳴」]]的賓客模仿雞鳴，[[騙得關員開函谷關]]。<br/>• <b>第 3 段</b>：記述秦兵追不到孟嘗君，[[被迫回頭]]，並敍述「雞鳴」和「狗盜」的賓客[[由被輕視到受重視]]的經過。"
+      },
+      {
+        topic: "《孟嘗君列傳》",
+        badgeColor: "bg-[#FFE680]",
+        title: "兩處插敍位置與作用＋第三人稱好處",
+        content: "• <b>插敍一（第1段）</b>：「此時孟嘗君有一狐白裘……入秦獻之昭王，更無他裘。」作用是[[說明因由]]（解釋為何無法再拿出一件狐白裘）。<br/>• <b>插敍二（第3段）</b>：「始孟嘗君列此二人於賓客，賓客盡羞之。」作用是[[深化主題]]（與後文「客皆服」形成對比，凸顯孟嘗君不計出身的胸襟）。<br/>• <b>第三人稱敍事好處（3分）</b>：以旁觀者角度敍事，① 可以[[自由、深入地寫出人物的內心世界]]；② 清楚講述[[事情的來龍去脈]]；③ 令故事內容敍述得[[全面和客觀]]。"
+      },
+      {
+        topic: "《孟嘗君列傳》比較閱讀",
+        badgeColor: "bg-[#FFE680]",
+        title: "王安石《讀孟嘗君傳》核心填充（課本 P.1.13）",
+        content: "世人都說孟嘗君能[[羅致／得到賢能的人]]，憑藉他們的力量，使他能[[從秦國脫險]]。王安石認為孟嘗君只是[[雞鳴狗盜之徒]]的領袖，否則憑藉[[齊國的富強]]，只要[[得到一個賢能的人]]，就足以[[制服秦國]]。正因為[[雞鳴狗盜之輩被孟嘗君羅致]]，所以[[賢能的人不願到來]]。"
+      },
+      {
+        topic: "《回家》龍應台",
+        badgeColor: "bg-[#FFCAD4]",
+        title: "課文主旨與第一人稱好處",
+        content: "• <b>主旨</b>：本文敍述[[作者和哥哥、弟弟帶媽媽乘火車回鄉]]，腦部退化的媽媽在旅途中[[常常嚷着要回家]]一事，並憶述母親[[腦部退化後的種種行為]]，表現[[母親與子女間深厚的親情和作者對美好時光流逝的感慨]]。<br/>• <b>第一人稱好處（3分）</b>：作者運用了[[第一人稱]]；由於敍述的都是[[「我」的經歷和感受]]，以第一身的角度去寫，能[[真切地抒發感情]]，令讀者了解「我」的切身感受，[[加強抒情的效果]]。"
+      },
+      {
+        topic: "《回家》龍應台",
+        badgeColor: "bg-[#FFCAD4]",
+        title: "加插回憶（第8–12段插敍）的作用及「時光機器」比喻",
+        content: "• <b>插敍作用（3分）</b>：① 對上文媽媽嚷着要回家的行為作[[補充說明]]，指出媽媽因[[腦部退化，忘記了自己的家和家人]]；② 同時反映媽媽嚷着要回到的家難以理解，[[令作者困惑]]；③ 通過補充媽媽的病徵，[[加強表達對媽媽的憐惜之情]]。<br/>• <b>「時光機器」比喻（3分）</b>：媽媽以為自己仍身處[[過去的一段美好時光]]之中，但實際上她身處[[現在]]；她就像搭了「時光機器」來到這裏，[[無法回到過去]]，作者從否定母親回家的可能，抒發[[對媽媽的憐惜，並表達更深一層的悲傷]]。"
+      },
+      {
+        topic: "《續子不語．鬼狀》",
+        badgeColor: "bg-[#E2CFEA]",
+        title: "工作紙必背：字詞解釋、句子語譯、插敍三大作用",
+        content: "• <b>字詞解釋</b>：公赴司「請」拘兇犯＝[[要求]]；乃「挈」妻入汴城＝[[帶領]]；「充」臬司廚役＝[[擔任]]。<br/>• <b>必考語譯 1</b>：「索狀觀之，則是謀殺親夫狀也。」➔ [[把狀紙拿過來看，原來是一件謀殺親夫的案件。]]<br/>• <b>必考語譯 2</b>：「偽作逃荒者之外縣雇田於巨紳家，遂學烹飪，頗有所積。」➔ [[（他們）裝成逃荒的人來到外縣為大戶人家耕種，後來（劉順）學了烹飪，存下了不少積蓄。]]<br/>• <b>插敍三大作用（3分）</b>：① 補充了[[瞎子遇害的原因和經過]]；② 說明了[[案件的真相，解除了讀者的疑團]]；③ 使瞎子訴狀的[[故事情節更曲折，加強文章的吸引力]]。"
+      }
+    ];
+
+    const flashcardsData = [
+      { id: "fc1", topic: "meng", topicName: "《孟嘗君列傳》", tag: "重點字詞", front: "孟嘗君使人抵昭王幸姬求「解」", context: "課本 P.1.11 詞解語譯", answer: "解：解救", detail: "整句意思：孟嘗君派人到昭王寵妾那裏請求解救。" },
+      { id: "fc2", topic: "meng", topicName: "《孟嘗君列傳》", tag: "重點字詞", front: "孟嘗君「患」之，遍問客，「莫」能對", context: "課本 P.1.11 & P.1.14", answer: "患：憂慮／擔心 ｜ 莫：沒有誰（代詞）", detail: "整句意思：孟嘗君擔心這件事，問遍門客，沒有誰有應對的辦法。" },
+      { id: "fc3", topic: "meng", topicName: "《孟嘗君列傳》", tag: "通假字", front: "有一狐白裘，「直」千金", context: "《孟嘗君列傳》第 1 段", answer: "直：通「值」，價值", detail: "指狐白裘價值千金，天下無雙。" },
+      { id: "fc4", topic: "meng", topicName: "《孟嘗君列傳》", tag: "通假字與深意", front: "「最下坐」有能為狗盜者", context: "《孟嘗君列傳》第 2 段", answer: "坐：通「座」，最下坐即末席（地位低下）", detail: "作者特指「最下坐」，強調即使身份最低微的人在適當時候也能發揮才幹，反映孟嘗君不計出身。" },
+      { id: "fc5", topic: "meng", topicName: "《孟嘗君列傳》", tag: "通假字", front: "乃夜為狗，以入秦宮「臧」中", context: "《孟嘗君列傳》第 2 段", answer: "臧：通「藏」，貯存財物的倉庫（粵音臟）", detail: "「以入秦宮臧中」的「以」是連詞（來）。" },
+      { id: "fc6", topic: "meng", topicName: "《孟嘗君列傳》", tag: "文化知識", front: "更「封傳」，變名姓以出關", context: "《孟嘗君列傳》第 2 段及 P.1.9", answer: "封傳：古代官府所發的出關或投宿驛站的通行憑證", detail: "後文「遂發傳出」的「發傳」即出示封傳；「使人馳傳逐之」的「傳」則是驛站專用車馬。" },
+      { id: "fc7", topic: "meng", topicName: "《孟嘗君列傳》", tag: "一詞多義", front: "文中 7 個「出」字的不同意思", context: "課本 P.1.7–1.8 邊欄必考題", answer: "(1)(3) 釋放 ｜ (2) 離開 ｜ (4) 放行 ｜ (5) 由內至外拿出／出關 ｜ (6)(7) 出關", detail: "(1)孟嘗君得出 (2)變名姓以出關 (3)後悔出孟嘗君 (4)雞鳴而出客 (5)遂發傳出 (6)出如食頃 (7)已後孟嘗君出" },
+      { id: "fc8", topic: "meng", topicName: "《孟嘗君列傳》", tag: "文言虛詞", front: "「昭王即以孟嘗君為秦相」的「以」字", context: "課本 P.1.7 文言助讀", answer: "動詞：任命、用", detail: "與「以入秦宮臧中」及「變名姓以出關」作連詞（來）的用法不同！" },
+      { id: "fc9", topic: "meng", topicName: "《孟嘗君列傳》", tag: "必考語譯", front: "今相秦，必先齊而後秦，秦其危矣。", context: "課本 P.1.11 句子語譯 (1)", answer: "現在（孟嘗君）擔任秦國宰相，籌謀時必定先替齊國打算，之後才考慮秦國，秦國可要危險了。", detail: "全篇故事的轉折點，導致秦昭王囚禁孟嘗君。" },
+      { id: "fc10", topic: "meng", topicName: "《孟嘗君列傳》", tag: "必考語譯", front: "及孟嘗君有秦難，卒此二人拔之。", context: "課本 P.1.11 句子語譯 (2)", answer: "等到孟嘗君在秦國遭遇劫難，終於靠着這兩個人解救他。", detail: "及：等到；卒：終於；拔：解救。" },
+      { id: "fc11", topic: "home", topicName: "《回家》", tag: "重點詞語", front: "窸窸窣窣（粵音：sik1 soet1）", context: "《回家》第 8 段：「看見她踩着碎步窸窸窣窣低頭走路」", answer: "擬聲詞，指輕微而細碎的聲音", detail: "媽媽因為腦萎縮或用藥，造成對空間的不確定感，所以踩着碎步。" },
+      { id: "fc12", topic: "home", topicName: "《回家》", tag: "重點詞語", front: "惶惑 vs 倉皇 vs 悽惻", context: "《回家》三個場景中媽媽的神情", answer: "惶惑（紅磡站：惶恐疑惑）｜ 倉皇（台灣臥室：慌張）｜ 悽惻（火車上：悲傷淒涼）", detail: "對應課本 P.1.32 表格：第 4 段（紅磡站）、第 10 段（台灣臥室）、第 14 段（火車上）。" },
+      { id: "fc13", topic: "home", topicName: "《回家》", tag: "修辭與結構", front: "「快速倒帶」比喻甚麼？", context: "《回家》第 13 段", answer: "比喻從台灣鄉下散步的回憶（第 8–12 段）迅速拉回火車開動的現實（第 13 段）", detail: "富有電影畫面感，是結束插敍、重回順敍主線的關鍵過渡段。" },
+      { id: "fc14", topic: "home", topicName: "《回家》", tag: "核心主題", front: "媽媽真正想回到的「家」是甚麼？", context: "《回家》第 16–17 段", answer: "不是實體空間，而是「往日的一段美好時光」", detail: "在媽媽想像中：年幼的孩子在追逐笑鬧、廚房正傳來煎魚香氣、丈夫從身後捂着她雙眼要她猜是誰。" },
+      { id: "fc15", topic: "lang", topicName: "語文＆文言庫", tag: "短語結構", front: "「慷慨解囊」、「交通規則」、「細細品嘗」屬於哪種短語？", context: "課本 P.1.42 語文運用", answer: "偏正短語（前偏修飾後正，有主次之分）", detail: "「慷慨」修飾「解囊」；「交通」限制「規則」；「細細」修飾「品嘗」。" },
+      { id: "fc16", topic: "lang", topicName: "語文＆文言庫", tag: "短語結構", front: "「五臟六腑」、「跌跌撞撞」、「起立鞠躬」屬於哪種短語？", context: "課本 P.1.42 語文運用", answer: "並列短語（兩個部分地位平等，無修飾關係）", detail: "其他課本例子：黯淡無光、潔白嫺靜。" },
+      { id: "fc17", topic: "lang", topicName: "語文＆文言庫", tag: "借代修辭", front: "「烽煙」、「三秋」、「大信封」分別借代甚麼？", context: "課本 P.1.43 練習題 3", answer: "烽煙＝戰火／戰爭 ｜ 三秋＝年（三年） ｜ 大信封＝解僱信", detail: "借代的本體和借體有「實在關係」，不能用「像」字連接。" },
+      { id: "fc18", topic: "lang", topicName: "語文＆文言庫", tag: "借代修辭", front: "「孤帆」、「麵包」、「肩挑」、「黃口」分別借代甚麼？", context: "課本 P.1.43 例句與練習題 4", answer: "帆＝帆船 ｜ 麵包＝生活所需 ｜ 肩挑＝付出勞力賺錢的人 ｜ 黃口＝雛燕", detail: "初生小燕子的嘴呈黃色，故以「黃口」借代雛燕。" },
+      { id: "fc19", topic: "lang", topicName: "語文＆文言庫", tag: "引用修辭", front: "「明引」與「暗引」有甚麼分別？", context: "課本 P.1.44", answer: "明引：注明出處、用引號標示 ｜ 暗引：不注明出處、不用引號，融入文字中", detail: "例：「千里之行，始於足下」直接融入句中未標出處《老子》，屬暗引。" },
+      { id: "fc20", topic: "lang", topicName: "語文＆文言庫", tag: "文言虛詞「乃」", front: "辨析三句中「乃」字的意思：(1)乃取一葫蘆 (2)乃我所種耳 (3)乃為人僕御", context: "課本 P.1.14 練習題 1", answer: "(1) 於是（順承） ｜ (2) 是（判斷確認） ｜ (3) 卻（轉折）", detail: "口訣：順承（就、於是、才）；轉折（卻、竟然）；判斷（是、就是）。" },
+      { id: "fc21", topic: "lang", topicName: "語文＆文言庫", tag: "文言虛詞「莫」", front: "辨析三句中「莫」字的意思：(1)莫不畢具 (2)元禮及賓客莫不奇之 (3)嬉戲莫相忘", context: "課本 P.1.15 練習題 2", answer: "(1) 沒有甚麼（代詞） ｜ (2) 沒有誰（代詞） ｜ (3) 不要（副詞表否定）", detail: "「莫」作代詞解「沒有誰／沒有甚麼」；作副詞解「不／不要」。" },
+      { id: "fc22", topic: "lang", topicName: "語文＆文言庫", tag: "表示時間的詞語", front: "「須臾」、「食頃」、「俄而」表示哪類時間？譯作甚麼？", context: "課本 P.1.16", answer: "表示很短暫的時間，可譯為「一會兒」、「不久」", detail: "例：「須臾十來往」（一會兒）、「出如食頃」（一頓飯的時間／不久）。" },
+      { id: "fc23", topic: "lang", topicName: "語文＆文言庫", tag: "表示時間的詞語", front: "「昔」、「始」、「嘗」、「已」分別譯作甚麼？", context: "課本 P.1.15–1.16 練習題 3", answer: "昔＝從前 ｜ 始＝當初 ｜ 嘗＝曾經 ｜ 已＝已經", detail: "全都屬於第一類：表示動作或行為已經發生或曾經發生（過去）。" },
+      { id: "fc24", topic: "lang", topicName: "語文＆文言庫", tag: "表示時間的詞語", front: "「方」、「將」、「即」、「遽」分別譯作甚麼？", context: "課本 P.1.15–1.16", answer: "方＝正在（現在）｜ 將＝即將（將來）｜ 即＝立即（迅速）｜ 遽＝急忙（迅速）", detail: "例：「余年幼方出神」（正在）、「見有蟲伏棘根，遽撲之」（急忙）。" },
+      { id: "fc25", topic: "ghost", topicName: "《續子不語．鬼狀》", tag: "工作紙字詞 1", front: "公赴司「請」拘兇犯", context: "《續子不語．鬼狀》工作紙第 1 題", answer: "請：要求", detail: "鮑公前往臬司衙門「要求」拘捕兇犯劉順（切勿寫請客！）。" },
+      { id: "fc26", topic: "ghost", topicName: "《續子不語．鬼狀》", tag: "工作紙字詞 2", front: "乃「挈」妻入汴城，「充」臬司廚役", context: "《續子不語．鬼狀》工作紙第 1 題", answer: "挈：帶領 ｜ 充：擔任", detail: "整句意思：於是（劉順）帶領妻子進入汴城，擔任臬司衙門的廚師。" },
+      { id: "fc27", topic: "ghost", topicName: "《續子不語．鬼狀》", tag: "工作紙語譯 1", front: "索狀觀之，則是謀殺親夫狀也。", context: "《續子不語．鬼狀》工作紙第 2(1) 題", answer: "把狀紙拿過來看，原來是一件謀殺親夫的案件。", detail: "關鍵字：「索」＝拿／索取；「則是」＝原來是。" },
+      { id: "fc28", topic: "ghost", topicName: "《續子不語．鬼狀》", tag: "工作紙語譯 2", front: "偽作逃荒者之外縣雇田於巨紳家，遂學烹飪，頗有所積。", context: "《續子不語．鬼狀》工作紙第 2(2) 題", answer: "（他們）裝成逃荒的人來到外縣為大戶人家耕種，後來（劉順）學了烹飪，存下了不少積蓄。", detail: "關鍵字：偽作＝裝成／假裝；之＝往／來到；雇田＝為人耕種；頗有所積＝存下了不少積蓄。" },
+      { id: "fc29", topic: "ghost", topicName: "《續子不語．鬼狀》", tag: "記敍手法與排序", front: "《鬼狀》全文主要用哪種記敍法？哪幾項是插敍？", context: "《續子不語．鬼狀》工作紙第 4 題", answer: "主要記敍方法：順敍法 ｜ 插敍內容：B、C、E（16年前渡河、看上瞎子妻、合力殺瞎子）", detail: "按時間先後完整排序為：C ➔ B ➔ E ➔ D（投狀子）➔ A（認罪）➔ F（挖屍驗證）。" },
+      { id: "fc30", topic: "ghost", topicName: "《續子不語．鬼狀》", tag: "判斷題陷阱", front: "判斷：「劉順充當廚師以掩飾身份。」（正確／錯誤／無從判斷）", context: "《續子不語．鬼狀》工作紙判斷題第 3 題", answer: "錯誤！", detail: "文中劉順學烹飪、到臬司當廚師純粹是為了謀生賺錢，並非為了掩飾殺人犯身份。" }
+    ];
+
+    const podcastData = [
+      {
+        id: "pod-meng",
+        title: "EP.1《孟嘗君列傳》全方位測驗溫習",
+        hosts: "主持：嘉嘉、阿傑（廣東話）",
+        badge: "講讀課文 (一)",
+        color: "bg-[#FFE680]/40",
+        shortFile: "ep1.mp3",
+        fileName: "podcast-為香港中二學生溫習測驗內容中的課文《孟嘗君列傳》，涵蓋課文背景、故事內容、段落大意、插敍法、第三人稱記敍、主旨、事情排序、雞鳴狗盜成語、司馬遷與王安石比較.mp3",
+        chapters: [
+          { time: 28, label: "00:28 課文背景：司馬遷《史記》與戰國四公子" },
+          { time: 80, label: "01:20 故事內容三階段拆解（入秦拜相、狗盜偷裘、雞鳴出關）" },
+          { time: 248, label: "04:08 必考 10 分題：三段段落大意標準答法" },
+          { time: 307, label: "05:07 寫作手法：兩處插敍法位置與作用（說明因由、深化主題）" },
+          { time: 377, label: "06:17 第三人稱記敍的三大好處" },
+          { time: 402, label: "06:42 事件排序題口訣（B→E→C→D→A）" },
+          { time: 441, label: "07:21 課文主旨必背八字：招納賢士，不論出身" },
+          { time: 468, label: "07:48 成語「雞鳴狗盜」本義與兩個比喻義" },
+          { time: 490, label: "08:10 高分比較題：司馬遷 vs 王安石《讀孟嘗君傳》及用人之道" }
+        ]
+      },
+      {
+        id: "pod-home",
+        title: "EP.2《回家》（龍應台）深度溫習",
+        hosts: "主持：阿傑、阿儀（普通話）",
+        badge: "導讀課文 (二)",
+        color: "bg-[#FFCAD4]/40",
+        shortFile: "ep2.mp3",
+        fileName: "podcast-香港中二中文課文《回家》（龍應台）溫習——作者背景、課文結構、記敘手法、段落大意、主旨、修辭手法及考試重點.mp3",
+        chapters: [
+          { time: 18, label: "00:18 作者龍應台背景與散文集《目送》主題" },
+          { time: 46, label: "00:46 課文三部分結構與第 8–12 段插敍法分析" },
+          { time: 118, label: "01:58 第一人稱「我」敘事的好處" },
+          { time: 133, label: "02:13 五組段落大意重點整理" },
+          { time: 174, label: "02:54 三大重要場景（紅磡站、台灣臥室、行駛火車上）" },
+          { time: 216, label: "03:36 核心問題：「家」的雙重含義（實體空間 vs 記憶時光）" },
+          { time: 252, label: "04:12 課文主旨歸納" },
+          { time: 273, label: "04:33 精彩比喻分析：「快速倒帶」與「時光機器」" },
+          { time: 305, label: "05:05 人物形象與「論點、引文、解釋」答題三步曲" }
+        ]
+      },
+      {
+        id: "pod-lang",
+        title: "EP.3 語文基礎知識＆文言知識庫溫習",
+        hosts: "主持：阿傑、阿欣（廣東話）",
+        badge: "語文＆文言庫",
+        color: "bg-[#B8F2E6]/40",
+        shortFile: "ep3.mp3",
+        fileName: "podcast-uniform-test-中文科溫習：語文基礎知識（短語結構、修辭手法）及文言知識庫（虛詞乃莫、時間詞語）.mp3",
+        chapters: [
+          { time: 39, label: "00:39 語法：偏正短語（有主次）vs 並列短語（平起平坐）" },
+          { time: 135, label: "02:15 修辭：借代例子及「借代 vs 借喻」分辨口訣" },
+          { time: 209, label: "03:29 修辭：引用（明引 vs 暗引）分辨關鍵" },
+          { time: 251, label: "04:11 文言虛詞「乃」三種用法（順承、轉折、判斷）" },
+          { time: 331, label: "05:31 文言虛詞「莫」兩種用法（代詞、否定副詞）" },
+          { time: 373, label: "06:13 表示時間的文言詞語五大類系統拆解" },
+          { time: 470, label: "07:50 考前快速重溫清單" }
+        ]
+      },
+      {
+        id: "pod-ghost",
+        title: "EP.4 文言篇章練習(一)《續子不語．鬼狀》詳解",
+        hosts: "主持：阿欣、阿傑（廣東話）",
+        badge: "文言篇章練習",
+        color: "bg-[#E2CFEA]/50",
+        shortFile: "ep4.mp3",
+        fileName: "podcast-為香港中二學生溫習測驗內容——文言篇章練習(一)《續子不語．鬼狀》，涵蓋字詞解釋、語譯、記敍手法、插敍作用、記敍人稱及判斷題分析.mp3",
+        chapters: [
+          { time: 28, label: "00:28 《續子不語．鬼狀》故事來龍去脈重溫" },
+          { time: 178, label: "02:58 必考字詞解釋：請（要求）、挈（帶領）、充（擔任）" },
+          { time: 226, label: "03:46 必考兩句文言句子語譯得分位" },
+          { time: 283, label: "04:43 選擇題分析：鮑公認為案件奇怪的原因（擱置16年）" },
+          { time: 317, label: "05:17 時間順序排列（C→B→E→D→A→F）與插敍三大作用" },
+          { time: 446, label: "07:26 第三人稱敘事好處" },
+          { time: 473, label: "07:53 判斷題三大題詳解（重點提防第 3 題「廚師掩飾身份」陷阱！）" },
+          { time: 538, label: "08:58 全文廣東話逐句完整語譯" }
+        ]
+      }
+    ];
+
+    const questionBank = [
+      {
+        id: "q1", topic: "meng", topicName: "《孟嘗君列傳》", type: "mc", typeName: "選擇題 (MC)",
+        question: "在《孟嘗君列傳》中，以下哪一句中「以」字的用法與其他兩句不同？",
+        options: [
+          "A. 昭王即以孟嘗君為秦相。",
+          "B. 乃夜為狗，以入秦宮臧中。",
+          "C. 變名姓以出關。",
+          "D. 以上三句用法完全相同。"
+        ],
+        answer: "A. 昭王即以孟嘗君為秦相。",
+        explanation: "A 的「以」是動詞（任命／用）；B 和 C 的「以」都是連詞（表示目的或結果，相當於「來」）。（課本 P.1.7 文言助讀第1題）"
+      },
+      {
+        id: "q2", topic: "meng", topicName: "《孟嘗君列傳》", type: "mc", typeName: "選擇題 (MC)",
+        question: "《孟嘗君列傳》中，哪兩句引文是在故事中加插的舊事（插敍）？\n① 齊湣王二十五年，復卒使孟嘗君入秦\n② 此時孟嘗君有一狐白裘，直千金，天下無雙，入秦獻之昭王，更無他裘\n③ 秦昭王後悔出孟嘗君，求之已去\n④ 始孟嘗君列此二人於賓客，賓客盡羞之",
+        options: ["A. ①、②", "B. ②、③", "C. ②、④", "D. ③、④"],
+        answer: "C. ②、④",
+        explanation: "② 補述狐白裘早已獻給昭王的舊事（說明因由）；④ 補述當初孟嘗君招納雞鳴狗盜二人時其他賓客感到羞恥的舊事（深化主題）。（課本 P.1.11 第3(1)題）"
+      },
+      {
+        id: "q3", topic: "meng", topicName: "《孟嘗君列傳》", type: "mc", typeName: "選擇題 (MC)",
+        question: "承上題，作者在《孟嘗君列傳》中加插這兩件舊事，發揮了甚麼作用？",
+        options: [
+          "A. 說明因由、深化主題",
+          "B. 豐富情節、交代人物",
+          "C. 交代人物、聯結關係",
+          "D. 渲染氣氛、製造懸念"
+        ],
+        answer: "A. 說明因由、深化主題",
+        explanation: "課本 P.1.11 第3(3)題標準答案：加插狐白裘一事是「說明因由 (A)」，加插賓客盡羞之一事是「深化主題 (E)」。"
+      },
+      {
+        id: "q4", topic: "meng", topicName: "《孟嘗君列傳》", type: "mc", typeName: "選擇題 (MC)",
+        question: "根據《孟嘗君列傳》，孟嘗君在用人方面有甚麼特點？\n① 不論出身  ② 精挑細選  ③ 用人不疑  ④ 用人惟親",
+        options: ["A. 只有 ①、③", "B. 只有 ②、④", "C. 只有 ①、②、③", "D. 只有 ②、③、④"],
+        answer: "A. 只有 ①、③",
+        explanation: "孟嘗君門下有假裝狗盜和模仿雞啼的下等賓客，可見他「不論出身 (①)」且並非精挑細選或用人惟親；危急時完全信任他們的計策，可見他「用人不疑 (③)」。（課本 P.1.12 第6(1)題）"
+      },
+      {
+        id: "q5", topic: "meng", topicName: "《孟嘗君列傳》", type: "mc", typeName: "選擇題 (MC)",
+        question: "「最下坐有能為狗盜者，曰：『臣能得狐白裘。』」這句話表現了該賓客的甚麼性格特點？",
+        options: ["A. 貪生怕死", "B. 自信", "C. 狂妄自大", "D. 謙虛謹慎"],
+        answer: "B. 自信",
+        explanation: "當所有門客都「莫能對」（想不出辦法）時，這位末座賓客主動挺身說「臣能得狐白裘」，表現出「自信」。（課本 P.1.12 第5(1)題）"
+      },
+      {
+        id: "q6", topic: "meng", topicName: "《孟嘗君列傳》", type: "mc", typeName: "選擇題 (MC)",
+        question: "以下哪一項不是「戰國四公子」之一？",
+        options: ["A. 齊國孟嘗君田文", "B. 趙國平原君趙勝", "C. 魏國信陵君魏無忌", "D. 秦國商鞅公孫鞅"],
+        answer: "D. 秦國商鞅公孫鞅",
+        explanation: "戰國四公子為：齊國孟嘗君田文、趙國平原君趙勝、魏國信陵君魏無忌、楚國春申君黃歇。"
+      },
+      {
+        id: "q7", topic: "meng", topicName: "《孟嘗君列傳》", type: "order", typeName: "事件先後排序題",
+        question: "試根據《孟嘗君列傳》內容，按照事情發生的先後順序排列以下各項（課本 P.1.6 預習題）：\nA. 門客因為與雞鳴狗盜之輩同列孟嘗君門下而感到羞恥。\nB. 孟嘗君招納了能作「狗盜」和「雞鳴」的兩個賓客。\nC. 能作「雞鳴」的賓客幫助孟嘗君逃離函谷關。\nD. 孟嘗君的賓客信服能作「狗盜」和「雞鳴」的兩個賓客。\nE. 能作「狗盜」的賓客幫助孟嘗君偷回狐白裘。",
+        items: ["A", "B", "C", "D", "E"],
+        answer: "B->A->E->C->D",
+        explanation: "按時間先後：孟嘗君先招納二人(B) ➔ 門客感到羞恥(A) ➔ 入秦遇難時狗盜偷回狐白裘(E) ➔ 雞鳴助逃出函谷關(C) ➔ 最後眾賓客皆信服二人(D)。"
+      },
+      {
+        id: "q8", topic: "meng", topicName: "《孟嘗君列傳》", type: "order", typeName: "事件先後排序題",
+        question: "試按孟嘗君在秦國遇險及脫險的先後次序排列以下事件（Podcast 重點題）：\nA. 賓客扮雞鳴助孟嘗君過函谷關\nB. 秦昭王寵妾要求狐白裘\nC. 秦昭王聽寵妾之言釋放孟嘗君\nD. 秦昭王改變主意派人追殺\nE. 賓客扮狗盜潛入秦宮偷狐白裘",
+        items: ["A", "B", "C", "D", "E"],
+        answer: "B->E->C->D->A",
+        explanation: "口訣：B（寵妾要求）➔ E（狗盜偷裘）➔ C（釋放逃走）➔ D（後悔追殺）➔ A（雞鳴脫險）。"
+      },
+      {
+        id: "q9", topic: "meng", topicName: "《孟嘗君列傳》", type: "fill", typeName: "填充題 (Fill-in)",
+        question: "在《孟嘗君列傳》中，兩個賓客救孟嘗君脫險的方法，可以用四字成語「________」（或狗盜雞鳴）概括。",
+        answer: "雞鳴狗盜",
+        acceptAnswers: ["雞鳴狗盜", "狗盜雞鳴"],
+        explanation: "課本 P.1.6 第 3 題：四字成語為「雞鳴狗盜」（或狗盜雞鳴）。"
+      },
+      {
+        id: "q10", topic: "meng", topicName: "《孟嘗君列傳》", type: "fill", typeName: "填充題 (Fill-in)",
+        question: "根據人物性格分析表（課本 P.1.12），昭王寵妾要求狐白裘才肯說情，表現了她「________」的性格；孟嘗君被囚即求救、獲釋即變名姓出關，表現了他「________」的性格；秦昭王先任用後欲殺、釋放後又追捕，表現了他「________」的性格。（請以頓號「、」分隔三個四字詞）",
+        answer: "貪婪謀私、善於應變、反覆善變",
+        acceptAnswers: ["貪婪謀私、善於應變、反覆善變"],
+        explanation: "課本 P.1.12 第 5(2) 題標準答案：①寵妾：貪婪謀私；③孟嘗君：善於應變；⑤昭王：反覆善變。"
+      },
+      {
+        id: "q11", topic: "meng", topicName: "《孟嘗君列傳》", type: "fill", typeName: "填充題 (Fill-in)",
+        question: "王安石《讀孟嘗君傳》認為：孟嘗君只是「________」的領袖，算不上能得士；正因為這類人出其門下，所以「________」不願到來。（請以頓號「、」分隔兩項）",
+        answer: "雞鳴狗盜之徒、賢能的人",
+        acceptAnswers: ["雞鳴狗盜之徒、賢能的人", "雞鳴狗盜之輩、賢士", "雞鳴狗盜之徒、真正的賢士"],
+        explanation: "課本 P.1.13 填充標準答案：孟嘗君只是「雞鳴狗盜之徒」的領袖；正因如此，「賢能的人」不願到來。"
+      },
+      {
+        id: "q12", topic: "meng", topicName: "《孟嘗君列傳》", type: "trans", typeName: "字詞解釋＆句子語譯",
+        question: "【字詞解釋】試解釋以下句子中帶引號的字詞（課本 P.1.11 第1題）：\n(1) 孟嘗君使人抵昭王幸姬求「解」。\n(2) 孟嘗君「患」之，遍問客，莫能對。\n(3) 「求」之已去，即使人馳傳逐之。",
+        keywords: ["解救", "憂慮", "擔心", "尋找"],
+        answer: "(1) 解：解救\n(2) 患：憂慮／擔心\n(3) 求：尋找",
+        explanation: "此三字為課本 P.1.11 討論與練習第 1 題必考字詞。"
+      },
+      {
+        id: "q13", topic: "meng", topicName: "《孟嘗君列傳》", type: "trans", typeName: "字詞解釋＆句子語譯",
+        question: "【句子語譯】試把以下句子譯為白話文（課本 P.1.11 第2(1)題，2分）：\n「今相秦，必先齊而後秦，秦其危矣。」",
+        keywords: ["擔任秦國宰相", "先替齊國打算", "後才考慮秦國", "秦國可要危險"],
+        answer: "現在（孟嘗君）擔任秦國宰相，籌謀時必定先替齊國打算，之後才考慮秦國，秦國可要危險了。",
+        explanation: "注意譯出「相秦」（擔任秦國宰相）、「先齊而後秦」（先替齊國打算，後考慮秦國）及「危」（危險）。"
+      },
+      {
+        id: "q14", topic: "meng", topicName: "《孟嘗君列傳》", type: "trans", typeName: "字詞解釋＆句子語譯",
+        question: "【句子語譯】試把以下句子譯為白話文（課本 P.1.11 第2(2)題，2分）：\n「及孟嘗君有秦難，卒此二人拔之。」",
+        keywords: ["等到", "遭遇劫難", "終於", "這兩個人", "解救"],
+        answer: "等到孟嘗君在秦國遭遇劫難，終於靠着這兩個人解救他。",
+        explanation: "及：等到；有秦難：在秦國遭遇劫難；卒：終於；拔：解救。"
+      },
+      {
+        id: "q15", topic: "meng", topicName: "《孟嘗君列傳》", type: "shortq", typeName: "短答題 (Short Q)",
+        question: "《孟嘗君列傳》作者以甚麼人稱敍述故事？以這種角度敍述故事有甚麼好處？（3分，課本 P.1.12 第4題）",
+        keywords: ["第三人稱", "內心世界", "來龍去脈", "全面", "客觀"],
+        answer: "作者以第三人稱（旁觀者）的角度敍述故事。（1分）運用第三人稱敍述故事，可以自由、深入地寫出人物的內心世界，以及講述事情的來龍去脈，（1分）令故事內容敍述得全面和客觀。（1分）",
+        explanation: "必答三大得分點：① 第三人稱；② 深入寫出人物內心世界及事情來龍去脈；③ 全面和客觀。"
+      },
+      {
+        id: "q16", topic: "meng", topicName: "《孟嘗君列傳》", type: "shortq", typeName: "短答題 (Short Q)",
+        question: "作者指能為「狗盜」的賓客是「最下坐」者，有甚麼用意？（4分，課本 P.1.12 第6(3)題）",
+        keywords: ["地位低下", "身份最低微", "發揮才幹", "人不分貴賤", "不論出身", "招納賢士"],
+        answer: "「最下坐」指座位在末席，表示該賓客地位低下。（1分）作者特意指出這一點，是為了強調即使是身份最低微、被人看不起的人，在適當的時候也能發揮才幹，解救孟嘗君，反映人不分貴賤的道理；（1.5分）同時凸顯孟嘗君招納賢士、不論出身的寬廣胸襟。（1.5分）",
+        explanation: "須同時指出「對人才（人不分貴賤，各有所長）」及「對孟嘗君（不論出身，廣納人才）」兩層用意。"
+      },
+      {
+        id: "q17", topic: "meng", topicName: "《孟嘗君列傳》", type: "longq", typeName: "長問答＆比較題 (Long Q)",
+        question: "【比較題】試比較《孟嘗君列傳》和王安石《讀孟嘗君傳》，司馬遷和王安石對孟嘗君招攬雞鳴狗盜之輩的做法有甚麼不同的看法？（4分，課本 P.1.13 第8(2)題）",
+        keywords: ["司馬遷", "讚賞", "不論出身", "脫險", "王安石", "批評", "雞鳴狗盜之徒的領袖", "真正的賢士不願到來"],
+        answer: "兩人的看法截然相反：\n1. 司馬遷持讚賞態度（1分）：他認為孟嘗君招納賢士不論出身，連微不足道的雞鳴狗盜之輩也收留門下，最終在秦國遇險時憑藉這二人的幫助得以脫險，證明人人皆有可取之處，肯定了孟嘗君養士的胸襟。（1分）\n2. 王安石持批評態度（1分）：他認為孟嘗君算不上能「得士」，只不過是雞鳴狗盜之徒的領袖；正因為有雞鳴狗盜之輩出於他門下，真正有學識品德的賢士才羞於與之同列而不願前來投靠，使孟嘗君無法憑齊國之強制服秦國。（1分）",
+        explanation: "比較題必須清晰對比雙方立場（司馬遷讚賞 vs 王安石批評）並分別引用文中理據說明。"
+      },
+      {
+        id: "q18", topic: "meng", topicName: "《孟嘗君列傳》", type: "longq", typeName: "長問答＆比較題 (Long Q)",
+        question: "【比較題】孟嘗君與秦昭王在用人方面有甚麼不同？試根據《孟嘗君列傳》內容略加說明。（2分，課本 P.1.12 第6(2)題）",
+        keywords: ["孟嘗君", "用人不疑", "不論出身", "秦昭王", "猜忌", "聽信臣下進言"],
+        answer: "孟嘗君用人不疑且不論出身，他招納並信任能作「狗盜」和「雞鳴」的末座賓客，依計行事而對自己有所助益；（1分）秦昭王則跟孟嘗君相反，他用人猜忌，懷疑自己所任用的人，才剛任命孟嘗君為秦相，一聽信臣下的進言，認為孟嘗君有機會危害秦國，就立刻囚禁並打算殺害他。（1分）",
+        explanation: "課本 P.1.12 第 6(2) 題標準答案。"
+      },
+      {
+        id: "q19", topic: "home", topicName: "《回家》", type: "mc", typeName: "選擇題 (MC)",
+        question: "在《回家》一文中，文中作者照顧媽媽的行為（如模仿笨士兵踢正步哄媽媽、在火車上緊緊擁抱媽媽）反映了她的甚麼特點？（課本 P.1.33 第6題）",
+        options: ["A. 耐心溫柔", "B. 情感豐富", "C. 深藏不露", "D. 外冷內熱"],
+        answer: "A. 耐心溫柔",
+        explanation: "課本 P.1.33 第 6 題標準答案為 A（耐心溫柔）。"
+      },
+      {
+        id: "q20", topic: "home", topicName: "《回家》", type: "mc", typeName: "選擇題 (MC)",
+        question: "《回家》一文在「現實（第1–7段）」、「回憶（第8–12段）」、「現實（第13–17段）」三個部分，分別運用了甚麼記敍方法？",
+        options: [
+          "A. 順敍 ➔ 倒敍 ➔ 順敍",
+          "B. 順敍 ➔ 插敍 ➔ 順敍",
+          "C. 倒敍 ➔ 插敍 ➔ 順敍",
+          "D. 順敍 ➔ 順敍 ➔ 插敍"
+        ],
+        answer: "B. 順敍 ➔ 插敍 ➔ 順敍",
+        explanation: "課本 P.1.32 第 1(1) 題：現實（第1–7段）是順敍，回憶（第8–12段）是插敍，現實（第13–17段）是順敍。"
+      },
+      {
+        id: "q21", topic: "home", topicName: "《回家》", type: "mc", typeName: "選擇題 (MC)",
+        question: "在《回家》第 7–8 段中，作者借甚麼事情把文章內容從紅磡火車站的現實帶進台灣鄉下的回憶？",
+        options: [
+          "A. 火車開動時的轟隆巨響",
+          "B. 弟弟用權威的口氣跟媽媽說話",
+          "C. 媽媽走路時步履細碎，一小步接着一小步往前走",
+          "D. 媽媽指着牆上的學士照和博士照"
+        ],
+        answer: "C. 媽媽走路時步履細碎，一小步接着一小步往前走",
+        explanation: "課本 P.1.27 邊欄閱讀指引第 3 題：作者借「媽媽走路時步履細碎」帶出第 8 段陪媽媽在鄉下散步踩着碎步的回憶。"
+      },
+      {
+        id: "q22", topic: "home", topicName: "《回家》", type: "mc", typeName: "選擇題 (MC)",
+        question: "在《回家》第 13 段中，甚麼事情把作者從回憶帶返現實？作者運用了甚麼比喻來形容這個轉換？",
+        options: [
+          "A. 廣播催促過海關；比喻為「時光機器」",
+          "B. 回鄉的火車開動了；比喻為電影膠捲「快速倒帶」",
+          "C. 窗外的蟋蟀叫聲；比喻為「油畫似的黃昏」",
+          "D. 媽媽突然放聲大哭；比喻為「動盪不安的光」"
+        ],
+        answer: "B. 回鄉的火車開動了；比喻為電影膠捲「快速倒帶」",
+        explanation: "課本 P.1.29 第 13 段：「火車滑開了，窗外的世界迅急往後退，彷彿有人沒打招呼就按下了電影膠捲『快速倒帶』」。"
+      },
+      {
+        id: "q23", topic: "home", topicName: "《回家》", type: "fill", typeName: "填充題 (Fill-in)",
+        question: "根據《回家》第 9 段，弟弟在電話裏解釋，媽媽走路踩着碎步，是由於「________，或者用藥，都會造成對空間的不確定感」。",
+        answer: "腦的萎縮",
+        acceptAnswers: ["腦的萎縮", "腦萎縮", "腦部退化"],
+        explanation: "課本 P.1.28 第 9 段及 P.1.31 課文概覽第 5 題：由於「腦萎縮或用藥」所致。"
+      },
+      {
+        id: "q24", topic: "home", topicName: "《回家》", type: "fill", typeName: "填充題 (Fill-in)",
+        question: "根據《回家》三個場景的分析表（課本 P.1.32），作者分別在「香港紅磡火車站大廳」（第4段）、「________」（第10段）及「________」（第14段）記述媽媽因急着回家或不認得家而悲傷徬徨。（請以頓號「、」分隔兩項）",
+        answer: "台灣家中的臥室、行駛中的火車上",
+        acceptAnswers: ["台灣家中的臥室、行駛中的火車上", "她的臥房、行駛中的火車上"],
+        explanation: "課本 P.1.32 第 4(1) 題標準答案：第 10 段為「台灣家中的臥室」，第 14 段為「行駛中的火車上」。"
+      },
+      {
+        id: "q25", topic: "home", topicName: "《回家》", type: "shortq", typeName: "短答題 (Short Q)",
+        question: "在《回家》第 6 段，作者說身為醫生的弟弟「深藏不露」是甚麼意思？為甚麼弟弟會這樣？（2分，課本 P.1.27 閱讀指引第2題）",
+        keywords: ["不流露情緒和情感", "三十年醫生", "見慣生老病死", "從容面對"],
+        answer: "作者的意思是弟弟任何時候都不流露情緒和情感，連在臨終的父親病牀前也是這樣。（1分）因為弟弟當了三十年醫生，已見慣生老病死，因此能從容面對生離死別。（1分）",
+        explanation: "課本 P.1.27 邊欄閱讀指引第 2 題標準答案。"
+      },
+      {
+        id: "q26", topic: "home", topicName: "《回家》", type: "shortq", typeName: "短答題 (Short Q)",
+        question: "《回家》一文運用了哪一種記敍人稱敍事？運用這種人稱敍事有甚麼好處？（3分，課本 P.1.32 第2題）",
+        keywords: ["第一人稱", "我的經歷和感受", "真切地抒發感情", "切身感受", "加強抒情"],
+        answer: "作者運用了第一人稱（「我」）敍事。（1分）由於敍述的都是「我」的經歷和感受，以第一身的角度去寫，能真切地抒發感情，（1分）令讀者了解「我」的切身感受，加強抒情的效果。（1分）",
+        explanation: "課本 P.1.32 第 2 題標準答案。"
+      },
+      {
+        id: "q27", topic: "home", topicName: "《回家》", type: "shortq", typeName: "短答題 (Short Q)",
+        question: "在《回家》中，作者加插回憶的部分（第8–12段插敍）有甚麼作用？（3分，課本 P.1.32 第1(2)題）",
+        keywords: ["補充說明", "腦部退化", "忘記了自己的家和家人", "難以理解", "困惑", "憐惜之情"],
+        answer: "1. 作者加入回憶的部分，是對上文媽媽嚷着要回家的行為作補充說明，指出媽媽因為腦部退化，忘記了自己的家和家人，讓讀者了解媽媽各種不尋常的行為；（1分）\n2. 同時反映媽媽嚷着要回到的家難以理解，令作者困惑；（1分）\n3. 此外，作者通過補充媽媽的病徵，加強表達對媽媽的憐惜之情。（1分）",
+        explanation: "課本 P.1.32 第 1(2) 題 3 分標準答案。"
+      },
+      {
+        id: "q28", topic: "home", topicName: "《回家》", type: "longq", typeName: "長問答＆比較題 (Long Q)",
+        question: "在《回家》第 16、17 段，作者描述「媽媽想回到的家」跟「作者和弟弟原先理解的家」在時間、空間和家的模樣三方面有甚麼不同？（4分，課本 P.1.33 第4(3)題）",
+        keywords: ["現在", "往日的一段美好時光", "鄉下", "媽媽的想像中", "實體的家", "回憶中的家庭生活", "孩子在追逐笑鬧", "煎魚", "捂着她的雙眼"],
+        answer: "兩者在三方面截然不同：\n1. 家所在的時間：作者和弟弟理解的家在「現在」；媽媽想回到的家則在「往日的一段美好時光」。（1分）\n2. 家所在的空間：作者和弟弟理解的家在「鄉下」；媽媽想回到的家則在「媽媽的想像中」。（1分）\n3. 家的模樣：作者和弟弟理解的家是一個「實體的家，作者一家人從前居住的地方」；（1分）媽媽想回到的家則是「回憶中的家庭生活：年幼的孩子在追逐笑鬧，媽媽自己正在廚房裏煎魚，丈夫下班回家從身後捂着她的雙眼要她猜是誰」。（1分）",
+        explanation: "課本 P.1.33 第 4(3) 題對比表標準答案。"
+      },
+      {
+        id: "q29", topic: "home", topicName: "《回家》", type: "longq", typeName: "長問答＆比較題 (Long Q)",
+        question: "作者在《回家》文末說：「媽媽是那個搭了『時光機器』來到這裏但是再也找不到回程車的旅人。」這句話表達了甚麼意思？抒發了作者甚麼感情？（3分，課本 P.1.33 第5題）",
+        keywords: ["過去的一段美好時光", "身處現在", "無法回到過去", "對媽媽的憐惜", "悲傷"],
+        answer: "1. 句子意思：媽媽以為自己仍身處過去的一段美好時光之中，但實際上她身處現在；（1分）她就像搭了「時光機器」來到這裏，無法回到過去，往昔的日子只能在渴望中尋求。（1分）\n2. 抒發感情：作者從否定母親回家的可能，抒發對媽媽的憐惜，並表達更深一層的悲傷與對時光流逝的無奈。（1分）",
+        explanation: "課本 P.1.33 第 5 題標準答案。"
+      },
+      {
+        id: "q30", topic: "usage", topicName: "單元一語文運用", type: "mc", typeName: "選擇題 (MC)",
+        question: "以下哪一個短語屬於「並列短語」？（課本 P.1.42）",
+        options: ["A. 慷慨解囊", "B. 交通規則", "C. 五臟六腑", "D. 空前熱烈的迎接"],
+        answer: "C. 五臟六腑",
+        explanation: "「五臟」和「六腑」地位平等，沒有修飾關係，屬於並列短語；A、B、D 均為前偏修飾後正的「偏正短語」。（課本 P.1.42 練習 1）"
+      },
+      {
+        id: "q31", topic: "usage", topicName: "單元一語文運用", type: "mc", typeName: "選擇題 (MC)",
+        question: "分析以下三個句子中帶引號的短語，哪一項分類完全正確？（課本 P.1.42 練習2）\n(1) 她受到「空前熱烈的迎接」。\n(2) 直到熱氣漸減，才把它掰開兩邊，「細細品嘗」。\n(3) 校長領着新老師走上講台，同學們都「起立鞠躬」。",
+        options: [
+          "A. (1) 偏正短語、(2) 偏正短語、(3) 並列短語",
+          "B. (1) 偏正短語、(2) 並列短語、(3) 並列短語",
+          "C. (1) 並列短語、(2) 偏正短語、(3) 偏正短語",
+          "D. (1) 偏正短語、(2) 偏正短語、(3) 偏正短語"
+        ],
+        answer: "A. (1) 偏正短語、(2) 偏正短語、(3) 並列短語",
+        explanation: "課本 P.1.42 練習 2 標準答案：(1)「空前熱烈的」修飾「迎接」（偏正）；(2)「細細」修飾「品嘗」（偏正）；(3)「起立」與「鞠躬」兩個動作並列（並列）。"
+      },
+      {
+        id: "q32", topic: "usage", topicName: "單元一語文運用", type: "mc", typeName: "選擇題 (MC)",
+        question: "以下哪一項屬於「偏正短語」？",
+        options: ["A. 跌跌撞撞", "B. 黯淡無光", "C. 潔白嫺靜", "D. 一隻細小的蟋蟀"],
+        answer: "D. 一隻細小的蟋蟀",
+        explanation: "「一隻細小的」修飾中心詞「蟋蟀」，屬偏正短語；A、B、C 均為課本 P.1.42 的並列短語例子。"
+      },
+      {
+        id: "q33", topic: "usage", topicName: "單元一語文運用", type: "mc", typeName: "選擇題 (MC)",
+        question: "關於「借代」與「借喻」的分別，以下哪一項描述是正確的？（課本 P.1.43）",
+        options: [
+          "A. 借代的本體和借體之間具有相似關係，可用「像」字連接。",
+          "B. 借代的本體和借體之間有實在的密切關係，不能以「像」字連接。",
+          "C. 「青蟲不易捕，黃口無飽期」中的「黃口」運用了借喻。",
+          "D. 借代必須注明出處並加上引號。"
+        ],
+        answer: "B. 借代的本體和借體之間有實在的密切關係，不能以「像」字連接。",
+        explanation: "課本 P.1.43 明確指出：借代的本體和借體之間有實在的關係，不能以「像」字連接；借喻則是相似關係。"
+      },
+      {
+        id: "q34", topic: "usage", topicName: "單元一語文運用", type: "mc", typeName: "選擇題 (MC)",
+        question: "「那些只會乾坐着不斷埋怨的人，最終是不會成功的。千里之行，始於足下。我們還是站起來，積極面對困難吧！」這段話運用了哪種修辭手法？（課本 P.1.44）",
+        options: ["A. 明引", "B. 暗引", "C. 借代", "D. 頂真"],
+        answer: "B. 暗引",
+        explanation: "文中將《老子》名句「千里之行，始於足下」直接融入自己的文字之中，沒有注明出處，也沒有用引號標示，屬於「暗引」。（課本 P.1.44）"
+      },
+      {
+        id: "q35", topic: "usage", topicName: "單元一語文運用", type: "mc", typeName: "選擇題 (MC)",
+        question: "「所謂『________』，只要有恆心，不怕艱苦，努力練習，再難的技藝也能學會。」橫線上應填入哪一句引文？（課本 P.1.44 第6(1)題）",
+        options: [
+          "A. 牡丹，花之富貴者也",
+          "B. 人有悲歡離合，月有陰晴圓缺",
+          "C. 巧者不過習者之門",
+          "D. 寒夜客來茶當酒"
+        ],
+        answer: "C. 巧者不過習者之門",
+        explanation: "課本 P.1.44 第 6(1) 題標準答案為 C（巧者不過習者之門）。"
+      },
+      {
+        id: "q36", topic: "usage", topicName: "單元一語文運用", type: "fill", typeName: "填充題 (Fill-in)",
+        question: "寫出以下句子中帶引號部分借代的事物（課本 P.1.43 第3題，請以頓號「、」分隔三個答案）：\n(1) 現在政局不穩，隨時「烽煙」再起。\n(2) 一日不見，如隔「三秋」。\n(3) 他沒精打彩的，原來因為收到「大信封」。",
+        answer: "戰火、年、解僱信",
+        acceptAnswers: ["戰火、年、解僱信", "戰爭、年、解僱信", "戰火、三年、解僱信"],
+        explanation: "課本 P.1.43 第 3 題標準答案：(1) 戰火／戰爭；(2) 年；(3) 解僱信。"
+      },
+      {
+        id: "q37", topic: "usage", topicName: "單元一語文運用", type: "fill", typeName: "填充題 (Fill-in)",
+        question: "找出以下句子的借代詞所借代的事物（課本 P.1.43 第4題，請以頓號「、」分隔兩個答案）：\n(1) 那一片孤「帆」在江水中盪過。 ➔ 借代：________\n(2) 為了自己和家人需要的「麵包」，他加倍勤奮工作。 ➔ 借代：________",
+        answer: "帆船、生活所需",
+        acceptAnswers: ["帆船、生活所需"],
+        explanation: "課本 P.1.43 第 4 題標準答案：(1)「帆」借代「帆船」；(2)「麵包」借代「生活所需」。"
+      },
+      {
+        id: "q38", topic: "classical_kb", topicName: "單元一文言知識庫", type: "mc", typeName: "選擇題 (MC)",
+        question: "在「問今是何世，乃不知有漢，無論魏、晉」（《桃花源記》）一句中，「乃」字表示甚麼關係？可譯為甚麼？（課本 P.1.14）",
+        options: [
+          "A. 順承關係，譯為「於是」",
+          "B. 轉折關係，譯為「竟然」",
+          "C. 判斷關係，譯為「就是」",
+          "D. 並列關係，譯為「而且」"
+        ],
+        answer: "B. 轉折關係，譯為「竟然」",
+        explanation: "課本 P.1.14：「乃」表示轉折關係時，可譯為「卻」、「竟然」等。"
+      },
+      {
+        id: "q39", topic: "classical_kb", topicName: "單元一文言知識庫", type: "mc", typeName: "選擇題 (MC)",
+        question: "以下哪一句中的「莫」字用作「副詞」（表示否定，相當於「不」、「不要」）？（課本 P.1.14–1.15）",
+        options: [
+          "A. 孟嘗君患之，遍問客，莫能對。",
+          "B. 火艾針藥，莫不畢具。",
+          "C. 元禮及賓客莫不奇之。",
+          "D. 初七及下九，嬉戲莫相忘。"
+        ],
+        answer: "D. 初七及下九，嬉戲莫相忘。",
+        explanation: "D 的「莫」是副詞，解作「不要」；A（沒有誰）、B（沒有甚麼）、C（沒有誰）中的「莫」均為代詞。（課本 P.1.15 練習 2）"
+      },
+      {
+        id: "q40", topic: "classical_kb", topicName: "單元一文言知識庫", type: "mc", typeName: "選擇題 (MC)",
+        question: "以下哪一組文言時間詞語全部表示「很短暫的時間（一會兒／不久）」？（課本 P.1.16）",
+        options: [
+          "A. 既、已、始、嘗、昔",
+          "B. 正、方、適",
+          "C. 俄、俄而、須臾、食頃、頃刻、未幾",
+          "D. 將、且、行將"
+        ],
+        answer: "C. 俄、俄而、須臾、食頃、頃刻、未幾",
+        explanation: "A 表示過去；B 表示正在進行；C 表示很短暫的時間（一會兒、不久）；D 表示將要發生。（課本 P.1.15–1.16）"
+      },
+      {
+        id: "q41", topic: "classical_kb", topicName: "單元一文言知識庫", type: "mc", typeName: "選擇題 (MC)",
+        question: "「（成名）見有蟲伏棘根，遽撲之。」（蒲松齡《促織》）句中表示時間的詞語是哪一個？意思是甚麼？（課本 P.1.16 練習3(6)）",
+        options: [
+          "A. 見；看見",
+          "B. 伏；從前",
+          "C. 遽；急忙",
+          "D. 之；立即"
+        ],
+        answer: "C. 遽；急忙",
+        explanation: "課本 P.1.16 練習 3(6) 標準答案：表示時間的詞語是「遽」，白話文意思是「急忙」。"
+      },
+      {
+        id: "q42", topic: "classical_kb", topicName: "單元一文言知識庫", type: "fill", typeName: "填充題 (Fill-in)",
+        question: "寫出以下三句中「乃」字的意思（課本 P.1.14 練習1，請以頓號「、」分隔三個答案）：\n(1) 乃取一葫蘆置於地，以錢覆其口。 ➔ ________\n(2) 此有何神？乃我所種耳。 ➔ ________\n(3) 今子長八尺，乃為人僕御。 ➔ ________",
+        answer: "於是、是、卻",
+        acceptAnswers: ["於是、是、卻", "就、是、卻", "於是、就是、卻"],
+        explanation: "課本 P.1.14 練習 1 標準答案：(1) 於是；(2) 是；(3) 卻。"
+      },
+      {
+        id: "q43", topic: "classical_kb", topicName: "單元一文言知識庫", type: "fill", typeName: "填充題 (Fill-in)",
+        question: "寫出以下三句中「莫」字的意思（課本 P.1.15 練習2，請以頓號「、」分隔三個答案）：\n(1) 火艾針藥，莫不畢具。 ➔ ________\n(2) 元禮及賓客莫不奇之。 ➔ ________\n(3) 初七及下九，嬉戲莫相忘。 ➔ ________",
+        answer: "沒有甚麼、沒有誰、不要",
+        acceptAnswers: ["沒有甚麼、沒有誰、不要"],
+        explanation: "課本 P.1.15 練習 2 標準答案：(1) 沒有甚麼；(2) 沒有誰；(3) 不要。"
+      },
+      {
+        id: "q44", topic: "classical_kb", topicName: "單元一文言知識庫", type: "fill", typeName: "填充題 (Fill-in)",
+        question: "將以下句子中的文言時間詞譯為白話文（課本 P.1.16 練習3，請以頓號「、」分隔四個答案）：\n(1) 「須臾」十來往 ➔ ________\n(2) 「昔」有一國 ➔ ________\n(3) 孟嘗君得出，「即」馳去 ➔ ________\n(4) 操「嘗」造花園一所 ➔ ________",
+        answer: "一會兒、從前、立即、曾經",
+        acceptAnswers: ["一會兒、從前、立即、曾經"],
+        explanation: "課本 P.1.16 練習 3 標準答案：須臾＝一會兒；昔＝從前；即＝立即；嘗＝曾經。"
+      },
+      {
+        id: "q45", topic: "ghost", topicName: "《續子不語．鬼狀》", type: "mc", typeName: "選擇題 (MC)",
+        question: "在《續子不語．鬼狀》中，鮑公一開始為甚麼認為瞎子的案件很奇怪？（工作紙選擇題）",
+        options: [
+          "A. 因為案情描述非常清楚",
+          "B. 因為這種案件擱下了十六年",
+          "C. 因為投狀紙的人沒有出現",
+          "D. 因為不知道狀紙是怎樣呈上來的"
+        ],
+        answer: "B. 因為這種案件擱下了十六年",
+        explanation: "原文：「公屈指計之，此案距今已十六年矣。公訝曰：『案懸十六載，今始控告，事殊可怪！』」因此鮑公一開始覺得奇怪是因為案件擱置了十六年才有人來控告（答案 B）。"
+      },
+      {
+        id: "q46", topic: "ghost", topicName: "《續子不語．鬼狀》", type: "mc", typeName: "選擇題 (MC)",
+        question: "《續子不語．鬼狀》主要以哪一種記敍方法來記述瞽者（瞎子）呈狀一事？",
+        options: ["A. 順敍法", "B. 倒敍法", "C. 插敍法", "D. 散敍法"],
+        answer: "A. 順敍法",
+        explanation: "工作紙標準答案：全文主線（鮑公收狀、查案、審訊、驗屍處決）主要運用「順敍法」，只在交代 16 年前劉順殺害瞎子經過時加入插敍。"
+      },
+      {
+        id: "q47", topic: "ghost", topicName: "《續子不語．鬼狀》", type: "mc", typeName: "選擇題 (MC)",
+        question: "在《續子不語．鬼狀》的六個情節中：\nA. 劉順承認殺害瞎子  B. 劉順看上瞎子貌美的妻子  C. 瞎子跟妻子到城外河口渡河\nD. 瞎子向鮑公投狀子  E. 瞎子的妻子和劉順合力殺害瞎子  F. 衙役到墓地挖屍驗證\n以上哪幾項屬於「插敍」的內容？",
+        options: ["A. A、D、F", "B. B、C、E", "C. C、D、E", "D. B、E、F"],
+        answer: "B. B、C、E",
+        explanation: "工作紙標準答案：B、C、E 追述十六年前劉順與瞎子妻相識及合謀殺害瞎子的往事，屬於插敍內容。"
+      },
+      {
+        id: "q48", topic: "ghost", topicName: "《續子不語．鬼狀》", type: "order", typeName: "事件先後排序題",
+        question: "試根據《續子不語．鬼狀》，把以下六個情節按事情發生的「時間先後順序」排列：\nA. 劉順承認殺害瞎子\nB. 劉順看上瞎子貌美的妻子\nC. 瞎子跟妻子到城外河口渡河\nD. 瞎子向鮑公投狀子\nE. 瞎子的妻子和劉順合力殺害瞎子\nF. 衙役到墓地挖屍驗證",
+        items: ["A", "B", "C", "D", "E", "F"],
+        answer: "C->B->E->D->A->F",
+        explanation: "注意：16 年前瞎子與妻渡河(C) ➔ 劉順看上瞎子妻(B) ➔ 合力殺害瞎子(E) ➔ 16 年後瞎子鬼魂向鮑公投狀(D) ➔ 劉順認罪(A) ➔ 挖屍驗證(F)。正確順序為 C ➔ B ➔ E ➔ D ➔ A ➔ F。"
+      },
+      {
+        id: "q49", topic: "ghost", topicName: "《續子不語．鬼狀》", type: "tf", typeName: "三式判斷題 (T/F/無從)",
+        question: "【判斷題 1】根據《續子不語．鬼狀》判斷以下陳述：「呈給鮑公的狀子中指劉順是姦夫。」",
+        options: ["正確", "錯誤", "無從判斷"],
+        answer: "正確",
+        explanation: "原文寫明：「索狀觀之，則是謀殺親夫狀也。內載姦夫姓名」，後鮑公即問官吏識不識劉順，故狀子中確實指明劉順是姦夫（正確）。"
+      },
+      {
+        id: "q50", topic: "ghost", topicName: "《續子不語．鬼狀》", type: "tf", typeName: "三式判斷題 (T/F/無從)",
+        question: "【判斷題 2】根據《續子不語．鬼狀》判斷以下陳述：「瞎子的妻子是殺害瞎子的共犯。」",
+        options: ["正確", "錯誤", "無從判斷"],
+        answer: "正確",
+        explanation: "原文：「妻心動，遂與劉順誘瞎子入林休息，以裹腳布勒斃」，可見瞎子的妻子與劉順合謀殺害瞎子，是共犯（正確）。"
+      },
+      {
+        id: "q51", topic: "ghost", topicName: "《續子不語．鬼狀》", type: "tf", typeName: "三式判斷題 (T/F/無從)",
+        question: "【判斷題 3・高危陷阱題】根據《續子不語．鬼狀》判斷以下陳述：「劉順充當廚師以掩飾身份。」",
+        options: ["正確", "錯誤", "無從判斷"],
+        answer: "錯誤",
+        explanation: "⚠️ 必考易錯題！工作紙標準答案為「錯誤」：劉順與瞎子妻逃到外縣時「偽作逃荒者」才是掩飾身份，後來他學烹飪及入汴城充當臬司廚師，純粹是謀生賺錢手段，並非為了掩飾身份！"
+      },
+      {
+        id: "q52", topic: "ghost", topicName: "《續子不語．鬼狀》", type: "fill", typeName: "填充題 (Fill-in)",
+        question: "解釋《續子不語．鬼狀》中以下三個帶引號的文言字詞（工作紙第1題，請以頓號「、」分隔三個標準答案）：\n(1) 公赴司「請」拘兇犯 ➔ ________\n(2) 乃「挈」妻入汴城 ➔ ________\n(3) 「充」臬司廚役 ➔ ________",
+        answer: "要求、帶領、擔任",
+        acceptAnswers: ["要求、帶領、擔任"],
+        explanation: "工作紙第 1 題標準答案：請＝要求；挈＝帶領；充＝擔任。"
+      },
+      {
+        id: "q53", topic: "ghost", topicName: "《續子不語．鬼狀》", type: "trans", typeName: "字詞解釋＆句子語譯",
+        question: "【工作紙必考語譯 1】試把《續子不語．鬼狀》中以下句子譯為白話文（2分）：\n「索狀觀之，則是謀殺親夫狀也。」",
+        keywords: ["把狀紙拿過來看", "原來是", "謀殺親夫", "案件"],
+        answer: "把狀紙拿過來看，原來是一件謀殺親夫的案件。",
+        explanation: "得分關鍵：索（拿／索取）、則是（原來是）、狀（狀紙／案件）。"
+      },
+      {
+        id: "q54", topic: "ghost", topicName: "《續子不語．鬼狀》", type: "trans", typeName: "字詞解釋＆句子語譯",
+        question: "【工作紙必考語譯 2】試把《續子不語．鬼狀》中以下句子譯為白話文（2分）：\n「偽作逃荒者之外縣雇田於巨紳家，遂學烹飪，頗有所積。」",
+        keywords: ["裝成逃荒的人", "外縣", "大戶人家耕種", "學了烹飪", "不少積蓄"],
+        answer: "（他們）裝成逃荒的人來到外縣為大戶人家耕種，後來（劉順）學了烹飪，存下了不少積蓄。",
+        explanation: "得分關鍵：偽作（裝成／假裝）、之（來到／前往）、雇田於巨紳家（為大戶人家耕種）、頗有所積（存下了不少積蓄）。"
+      },
+      {
+        id: "q55", topic: "ghost", topicName: "《續子不語．鬼狀》", type: "shortq", typeName: "短答題 (Short Q)",
+        question: "在《續子不語．鬼狀》中，作者加入插敍內容（交代十六年前劉順殺害瞎子的經過）有甚麼作用？（3分，工作紙必考題）",
+        keywords: ["補充了瞎子遇害的原因和經過", "說明了案件的真相", "解除了讀者的疑團", "故事情節更曲折", "加強文章的吸引力"],
+        answer: "1. 插敍的內容補充了瞎子遇害的原因和經過；（1分）\n2. 說明了案件的真相，解除了讀者的疑團；（1分）\n3. 使瞎子訴狀的故事情節更曲折，加強文章的吸引力。（1分）",
+        explanation: "口訣：補充原因經過、說明真相除疑團、情節曲折增吸引力（3 分滿分）。"
+      },
+      {
+        id: "q56", topic: "ghost", topicName: "《續子不語．鬼狀》", type: "shortq", typeName: "短答題 (Short Q)",
+        question: "《續子不語．鬼狀》採用哪種記敍人稱？有甚麼好處？（2分，工作紙必考題）",
+        keywords: ["第三人稱", "旁觀者", "自由地表達人物的內心世界", "來龍去脈"],
+        answer: "本文採用第三人稱敘事。（1分）好處是以旁觀者的角度敘述，可以自由地表達人物的內心世界，和敘述事情的來龍去脈。（1分）",
+        explanation: "例如文中既能寫鮑公對案件的疑惑，又能寫劉順當年殺人的過程，全因第三人稱不受時空與個人視角限制。"
+      },
+      {
+        id: "q57", topic: "meng", topicName: "《孟嘗君列傳》", type: "tf", typeName: "三式判斷題 (T/F/無從)",
+        question: "【判斷題】根據《孟嘗君列傳》判斷：「孟嘗君在入秦之前，已經知道能作『狗盜』和『雞鳴』的兩位賓客將在秦國救他脫險，因此特意帶他們同行。」",
+        options: ["正確", "錯誤", "無從判斷"],
+        answer: "無從判斷",
+        explanation: "文中只提及當初孟嘗君將二人列於賓客，以及在秦國危急時二人挺身而出，並無提及孟嘗君入秦前是否預知他們會在秦國救他（無從判斷）。"
+      },
+      {
+        id: "q58", topic: "home", topicName: "《回家》", type: "tf", typeName: "三式判斷題 (T/F/無從)",
+        question: "【判斷題】根據《回家》判斷：「作者的媽媽在紅磡火車站大廳嚷着要回家，是因為她不喜歡去香港旅遊，想立刻返回台灣屏東的房子。」",
+        options: ["正確", "錯誤", "無從判斷"],
+        answer: "錯誤",
+        explanation: "錯誤！媽媽即使身處台灣家中的臥室（第10段）也四處張望問「這是甚麼地方」，她嚷着要回的家是「往日一段美好的時光」，而非實體的台灣房子。"
+      },
+      {
+        id: "q59", topic: "meng", topicName: "《孟嘗君列傳》", type: "shortq", typeName: "短答題 (Short Q)",
+        question: "試概括《孟嘗君列傳》第 1 段、第 2 段及第 3 段的段落大意。（6分，必背題）",
+        keywords: ["任命為宰相", "圖謀殺害", "寵妾", "狐白裘", "狗盜", "偷回狐白裘", "獲釋", "雞鳴", "開函谷關", "秦兵追不到", "由被輕視到受重視"],
+        answer: "• 第 1 段：記述孟嘗君被任命為宰相，後來秦昭王擔心孟嘗君會危害秦國，圖謀殺害他；孟嘗君派人向昭王的寵妾求救，她要求孟嘗君以狐白裘作為求情條件，而孟嘗君的唯一一件狐白裘已獻給昭王。（2分）\n• 第 2 段：記述能作「狗盜」的賓客偷回狐白裘，寵妾獲得狐白裘後向昭王說情，孟嘗君獲釋，並迅速逃走；後來昭王感到後悔，派人追捕他。能作「雞鳴」的賓客模仿雞鳴，騙得關員開函谷關。（2分）\n• 第 3 段：記述秦兵追不到孟嘗君，被迫回頭，並敍述「雞鳴」和「狗盜」的賓客由被輕視到受重視的經過。（2分）",
+        explanation: "課本 P.1.7–1.8 紅色字標準段意，測驗常考填充或短答。"
+      },
+      {
+        id: "q60", topic: "meng", topicName: "《孟嘗君列傳》", type: "shortq", typeName: "短答題 (Short Q)",
+        question: "試歸納《孟嘗君列傳》的課文主旨。（3分，課本 P.1.10）",
+        keywords: ["秦昭王任命為秦相", "聽信臣下進言", "狗盜", "雞鳴", "脫險", "招納賢士，不論出身的胸襟"],
+        answer: "本文記敍孟嘗君獲秦昭王任命為秦相，但昭王聽信臣下進言，以為孟嘗君會危害秦國，打算殺害孟嘗君；（1分）孟嘗君得到能作「狗盜」和「雞鳴」的兩個賓客幫助，得以脫險，（1分）藉此表現孟嘗君招納賢士，不論出身的胸襟。（1分）",
+        explanation: "課本 P.1.7 及 P.1.10 標準主旨，結尾「招納賢士，不論出身的胸襟」必須一字不漏寫出！"
+      },
+      {
+        id: "q61", topic: "home", topicName: "《回家》", type: "shortq", typeName: "短答題 (Short Q)",
+        question: "試歸納龍應台《回家》的課文主旨。（3分，課本 P.1.31）",
+        keywords: ["帶媽媽乘火車回鄉", "腦部退化", "常常嚷着要回家", "深厚的親情", "美好時光流逝的感慨"],
+        answer: "本文敍述作者和哥哥、弟弟帶媽媽乘火車回鄉，腦部退化的媽媽在旅途中常常嚷着要回家一事，（1分）並憶述母親腦部退化後的種種行為，（1分）表現母親與子女間深厚的親情和作者對美好時光流逝的感慨。（1分）",
+        explanation: "課本 P.1.27 及 P.1.31 標準主旨。"
+      },
+      {
+        id: "q62", topic: "usage", topicName: "單元一語文運用", type: "shortq", typeName: "短答題 (Short Q)",
+        question: "試說明修辭手法「明引」與「暗引」的定義及區別，並各舉一例。（3分，課本 P.1.44）",
+        keywords: ["明引", "注明出處", "引號", "暗引", "不注明出處", "融入自己的文字"],
+        answer: "1. 明引：多注明出處，一般用引號標示，例如《晨》引用朱柏廬《治家格言》中的「與肩挑貿易，毋佔便宜。」（1.5分）\n2. 暗引：不注明出處，不以引號標示，把引用的內容直接融入自己的文字之中，例如將《老子》的「千里之行，始於足下」直接寫進句子裏。（1.5分）",
+        explanation: "分辨關鍵：看有沒有「注明出處」及有沒有用「引號」。"
+      }
+    ];
+
+    let currentMainTab = "notes";
+    let currentFlashcards = [...flashcardsData];
+    let currentFcIndex = 0;
+    let fcReviewSet = new Set();
+    let mistakeMap = {};
+
+    let selectedQuizCountMode = 15;
+    let activeQuizQuestions = [];
+    let currentQuizIndex = 0;
+    let userQuizAnswers = {};
+
+    function safeLoadStorage() {
+      try {
+        const savedMistakes = localStorage.getItem("s2_ut_mistakes_v1");
+        if (savedMistakes) mistakeMap = JSON.parse(savedMistakes);
+        const savedFcReview = localStorage.getItem("s2_ut_fc_review_v1");
+        if (savedFcReview) fcReviewSet = new Set(JSON.parse(savedFcReview));
+      } catch (e) {}
+      updateMistakeBadge();
+      updateFcReviewBadge();
+    }
+
+    function safeSaveMistakes() {
+      try {
+        localStorage.setItem("s2_ut_mistakes_v1", JSON.stringify(mistakeMap));
+      } catch (e) {}
+      updateMistakeBadge();
+    }
+
+    function safeSaveFcReview() {
+      try {
+        localStorage.setItem("s2_ut_fc_review_v1", JSON.stringify([...fcReviewSet]));
+      } catch (e) {}
+      updateFcReviewBadge();
+    }
+
+    function updateMistakeBadge() {
+      const count = Object.keys(mistakeMap).length;
+      const badge = document.getElementById("mistake-badge");
+      if (badge) badge.textContent = count;
+    }
+
+    function updateFcReviewBadge() {
+      const el = document.getElementById("fc-review-count");
+      if (el) el.textContent = fcReviewSet.size;
+    }
+
+    function switchMainTab(tabName) {
+      currentMainTab = tabName;
+      const tabs = ["notes", "cloze", "flashcards", "podcast", "quiz", "mistakes"];
+      tabs.forEach(t => {
+        const sec = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (sec) sec.classList.toggle("hidden", t !== tabName);
+        if (btn) {
+          btn.classList.toggle("active-tab", t === tabName);
+          if (t === tabName) {
+            btn.classList.add("ring-2", "ring-[#2D2A26]");
+          } else {
+            btn.classList.remove("ring-2", "ring-[#2D2A26]");
+          }
+        }
+      });
+      if (tabName === "mistakes") renderMistakesList();
+      if (tabName === "quiz") updateMatchingCount();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchNoteTopic(topicKey) {
+      const topics = ["meng", "home", "lang", "ghost"];
+      topics.forEach(k => {
+        const content = document.getElementById(`note-content-${k}`);
+        const btn = document.getElementById(`note-tab-${k}`);
+        if (content) content.classList.toggle("hidden", k !== topicKey);
+        if (btn) {
+          btn.classList.toggle("active-tab", k === topicKey);
+          btn.classList.toggle("bg-[#FFE680]", k === topicKey);
+          btn.classList.toggle("bg-white", k !== topicKey);
+        }
+      });
+    }
+
+    function setMengReadMode(mode) {
+      const classicalEls = document.querySelectorAll(".meng-classical");
+      const modernEls = document.querySelectorAll(".meng-modern");
+      classicalEls.forEach(el => el.classList.toggle("hidden", mode === "modern"));
+      modernEls.forEach(el => el.classList.toggle("hidden", mode === "classical"));
+      ["both", "classical", "modern"].forEach(m => {
+        const btn = document.getElementById(`meng-mode-${m}`);
+        if (btn) {
+          btn.classList.toggle("active-tab", m === mode);
+          btn.classList.toggle("bg-[#FFE680]", m === mode);
+          btn.classList.toggle("bg-white", m !== mode);
+        }
+      });
+    }
+
+    function setGhostReadMode(mode) {
+      const classicalEls = document.querySelectorAll(".ghost-classical");
+      const modernEls = document.querySelectorAll(".ghost-modern");
+      classicalEls.forEach(el => el.classList.toggle("hidden", mode === "modern"));
+      modernEls.forEach(el => el.classList.toggle("hidden", mode === "classical"));
+      ["both", "classical", "modern"].forEach(m => {
+        const btn = document.getElementById(`ghost-mode-${m}`);
+        if (btn) {
+          btn.classList.toggle("active-tab", m === mode);
+          btn.classList.toggle("bg-[#FFE680]", m === mode);
+          btn.classList.toggle("bg-white", m !== mode);
+        }
+      });
+    }
+
+    function renderClozeSection() {
+      const container = document.getElementById("cloze-container");
+      if (!container) return;
+      container.innerHTML = clozeData.map((item, idx) => {
+        const parsedHtml = item.content.replace(/\[\[(.*?)\]\]/g, (match, word) => {
+          return `<span class="cloze-word" onclick="this.classList.toggle('cloze-hidden')" title="點擊遮蓋或顯示">${word}</span>`;
+        });
+        return `
+          <div class="p-4 rounded-xl border-2 border-[#2D2A26] bg-[#FBF8F1]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs px-2.5 py-0.5 ${item.badgeColor} border border-[#2D2A26] rounded-full font-bold">${item.topic}</span>
+                <h3 class="font-bold text-base">${item.title}</h3>
+              </div>
+              <button onclick="toggleCardCloze(${idx})" class="text-xs underline font-bold text-stone-600">切換本卡遮罩</button>
+            </div>
+            <div id="cloze-card-${idx}" class="text-sm md:text-base leading-loose">${parsedHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleAllCloze(hide) {
+      document.querySelectorAll(".cloze-word").forEach(el => {
+        el.classList.toggle("cloze-hidden", hide);
+      });
+    }
+
+    function toggleCardCloze(idx) {
+      const card = document.getElementById(`cloze-card-${idx}`);
+      if (!card) return;
+      const words = card.querySelectorAll(".cloze-word");
+      const anyVisible = Array.from(words).some(w => !w.classList.contains("cloze-hidden"));
+      words.forEach(w => w.classList.toggle("cloze-hidden", anyVisible));
+    }
+
+    function renderCurrentFlashcard() {
+      const inner = document.getElementById("fc-card-inner");
+      if (inner) inner.classList.remove("flipped");
+
+      if (currentFlashcards.length === 0) {
+        document.getElementById("fc-progress-text").textContent = "0 / 0 張";
+        document.getElementById("fc-topic-badge").textContent = "無閃卡";
+        document.getElementById("fc-front-tag").textContent = "提示";
+        document.getElementById("fc-front-title").textContent = "此分類暫無閃卡 🎉";
+        document.getElementById("fc-front-context").textContent = "可切換回「全部閃卡」繼續溫習";
+        document.getElementById("fc-back-answer").textContent = "無內容";
+        document.getElementById("fc-back-detail").textContent = "";
+        return;
+      }
+
+      if (currentFcIndex >= currentFlashcards.length) currentFcIndex = 0;
+      if (currentFcIndex < 0) currentFcIndex = currentFlashcards.length - 1;
+
+      const card = currentFlashcards[currentFcIndex];
+      const isReview = fcReviewSet.has(card.id);
+      document.getElementById("fc-progress-text").textContent = `第 ${currentFcIndex + 1} / ${currentFlashcards.length} 張 ${isReview ? "📌(待重溫)" : ""}`;
+      document.getElementById("fc-topic-badge").textContent = card.topicName;
+      document.getElementById("fc-front-tag").textContent = card.tag;
+      document.getElementById("fc-front-title").textContent = card.front;
+      document.getElementById("fc-front-context").textContent = card.context;
+      document.getElementById("fc-back-answer").textContent = card.answer;
+      document.getElementById("fc-back-detail").textContent = card.detail;
+    }
+
+    function flipCurrentCard() {
+      const inner = document.getElementById("fc-card-inner");
+      if (inner && currentFlashcards.length > 0) inner.classList.toggle("flipped");
+    }
+
+    function nextFlashcard() {
+      if (currentFlashcards.length === 0) return;
+      currentFcIndex = (currentFcIndex + 1) % currentFlashcards.length;
+      renderCurrentFlashcard();
+    }
+
+    function prevFlashcard() {
+      if (currentFlashcards.length === 0) return;
+      currentFcIndex = (currentFcIndex - 1 + currentFlashcards.length) % currentFlashcards.length;
+      renderCurrentFlashcard();
+    }
+
+    function filterFlashcards(filterKey) {
+      document.querySelectorAll("#fc-filter-bar button").forEach(btn => {
+        const active = btn.getAttribute("data-fc") === filterKey;
+        btn.classList.toggle("active-tab", active);
+        btn.classList.toggle("bg-[#FFE680]", active && filterKey !== "review");
+        if (filterKey !== "review" && btn.getAttribute("data-fc") !== "review") {
+          btn.classList.toggle("bg-white", !active);
+        }
+      });
+
+      if (filterKey === "all") {
+        currentFlashcards = [...flashcardsData];
+      } else if (filterKey === "review") {
+        currentFlashcards = flashcardsData.filter(c => fcReviewSet.has(c.id));
+      } else {
+        currentFlashcards = flashcardsData.filter(c => c.topic === filterKey);
+      }
+      currentFcIndex = 0;
+      renderCurrentFlashcard();
+    }
+
+    function markFlashcardStatus(status) {
+      if (currentFlashcards.length === 0) return;
+      const card = currentFlashcards[currentFcIndex];
+      if (status === "review") {
+        fcReviewSet.add(card.id);
+      } else {
+        fcReviewSet.delete(card.id);
+      }
+      safeSaveFcReview();
+      nextFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = currentFlashcards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentFlashcards[i], currentFlashcards[j]] = [currentFlashcards[j], currentFlashcards[i]];
+      }
+      currentFcIndex = 0;
+      renderCurrentFlashcard();
+    }
+
+    let currentPlaybackSpeed = 1.0;
+
+    function renderPodcastSection() {
+      const container = document.getElementById("podcast-list");
+      if (!container) return;
+      container.innerHTML = podcastData.map((pod, idx) => `
+        <div id="podcast-card-${idx}" class="sketch-box p-4 ${pod.color} flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs px-2 py-0.5 bg-[#2D2A26] text-white rounded font-bold">${pod.badge}</span>
+              <span class="text-xs font-bold text-stone-600">${pod.hosts}</span>
+            </div>
+            <h3 class="font-bold text-base md:text-lg mb-2">${pod.title}</h3>
+
+            <audio id="audio-player-${idx}" controls preload="metadata" class="w-full mb-2 rounded border border-[#2D2A26] bg-white">
+              <source src="${pod.fileName}" type="audio/mpeg">
+              <source src="${pod.shortFile}" type="audio/mpeg">
+              你的瀏覽器不支援音訊播放。
+            </audio>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 bg-white/80 p-2 rounded border border-dashed border-[#2D2A26] text-xs">
+              <span class="text-stone-600 truncate max-w-[210px]" title="${pod.fileName} 或 ${pod.shortFile}">📂 支援原檔名或 ${pod.shortFile}</span>
+              <label class="sketch-btn bg-[#FFE680] px-2.5 py-1 text-xs font-bold cursor-pointer shrink-0">
+                📂 選擇本地 MP3 檔案
+                <input type="file" accept="audio/*" class="hidden" onchange="loadLocalPodcastFile(event, ${idx})" />
+              </label>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-[#2D2A26]">
+              <div class="text-xs font-bold mb-2 text-stone-700">⏱️ 點擊章節直接跳轉重點時間：</div>
+              <div class="space-y-1 max-h-44 overflow-y-auto pr-1">
+                ${pod.chapters.map(ch => `
+                  <button onclick="seekPodcast(${idx}, ${ch.time})" class="w-full text-left text-xs py-1 px-2 rounded hover:bg-[#FFE680]/60 transition flex items-center gap-1.5 font-medium">
+                    <span>▶️</span>
+                    <span>${ch.label}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function loadLocalPodcastFile(event, idx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const audio = document.getElementById(`audio-player-${idx}`);
+      if (audio) {
+        const objUrl = URL.createObjectURL(file);
+        audio.src = objUrl;
+        audio.playbackRate = currentPlaybackSpeed;
+        audio.play().catch(() => {});
+      }
+    }
+
+    function seekPodcast(idx, seconds) {
+      podcastData.forEach((_, i) => {
+        const other = document.getElementById(`audio-player-${i}`);
+        if (other && i !== idx) other.pause();
+      });
+      const audio = document.getElementById(`audio-player-${idx}`);
+      if (audio) {
+        audio.currentTime = seconds;
+        audio.playbackRate = currentPlaybackSpeed;
+        audio.play().catch(() => {});
+      }
+    }
+
+    function setAudioSpeed(speed) {
+      currentPlaybackSpeed = speed;
+      [1, 1.25, 1.5].forEach(s => {
+        const btn = document.getElementById(`speed-${s}`);
+        if (btn) {
+          btn.classList.toggle("bg-[#FFE680]", s === speed);
+          btn.classList.toggle("bg-white", s !== speed);
+        }
+      });
+      podcastData.forEach((_, idx) => {
+        const audio = document.getElementById(`audio-player-${idx}`);
+        if (audio) audio.playbackRate = speed;
+      });
+    }
+
+    function openPodcastTopic(idx) {
+      switchMainTab("podcast");
+      setTimeout(() => {
+        const card = document.getElementById(`podcast-card-${idx}`);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 100);
+    }
+
+    function getSelectedTopics() {
+      return Array.from(document.querySelectorAll("#quiz-topic-filters input:checked")).map(i => i.value);
+    }
+
+    function getSelectedTypes() {
+      return Array.from(document.querySelectorAll("#quiz-type-filters input:checked")).map(i => i.value);
+    }
+
+    function getFilteredQuestionPool() {
+      const topics = getSelectedTopics();
+      const types = getSelectedTypes();
+      return questionBank.filter(q => topics.includes(q.topic) && types.includes(q.type));
+    }
+
+    function updateMatchingCount() {
+      const pool = getFilteredQuestionPool();
+      const el = document.getElementById("matching-pool-count");
+      if (el) el.textContent = pool.length;
+    }
+
+    function toggleAllTopics(checked) {
+      document.querySelectorAll("#quiz-topic-filters input").forEach(i => i.checked = checked);
+      updateMatchingCount();
+    }
+
+    function toggleAllTypes(checked) {
+      document.querySelectorAll("#quiz-type-filters input").forEach(i => i.checked = checked);
+      updateMatchingCount();
+    }
+
+    function selectQuizCount(mode) {
+      selectedQuizCountMode = mode;
+      [10, 15, 20, "all"].forEach(m => {
+        const btn = document.getElementById(`qcount-${m}`);
+        if (btn) {
+          btn.classList.toggle("active-tab", m === mode);
+          btn.classList.toggle("bg-[#FFE680]", m === mode);
+          btn.classList.toggle("bg-white", m !== mode);
+        }
+      });
+    }
+
+    function startQuiz(fromMistakesOnly) {
+      const warnEl = document.getElementById("quiz-setup-warning");
+      if (warnEl) warnEl.classList.add("hidden");
+
+      let pool = [];
+      if (fromMistakesOnly) {
+        const mistakeIds = Object.keys(mistakeMap);
+        if (mistakeIds.length === 0) {
+          switchMainTab("mistakes");
+          return;
+        }
+        pool = questionBank.filter(q => mistakeIds.includes(q.id));
+        switchMainTab("quiz");
+      } else {
+        pool = getFilteredQuestionPool();
+        if (pool.length === 0) {
+          if (warnEl) {
+            warnEl.textContent = "⚠️ 請至少勾選一個課題及一種題型！";
+            warnEl.classList.remove("hidden");
+          }
+          return;
+        }
+      }
+
+      const shuffled = [...pool];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      let targetCount = shuffled.length;
+      if (!fromMistakesOnly) {
+        if (selectedQuizCountMode === "custom") {
+          const val = parseInt(document.getElementById("custom-qcount-input").value, 10);
+          targetCount = (!isNaN(val) && val > 0) ? Math.min(val, shuffled.length) : Math.min(10, shuffled.length);
+        } else if (typeof selectedQuizCountMode === "number") {
+          targetCount = Math.min(selectedQuizCountMode, shuffled.length);
+        }
+      }
+
+      activeQuizQuestions = shuffled.slice(0, targetCount);
+      currentQuizIndex = 0;
+      userQuizAnswers = {};
+
+      document.getElementById("quiz-setup-panel").classList.add("hidden");
+      document.getElementById("quiz-summary-panel").classList.add("hidden");
+      document.getElementById("quiz-active-panel").classList.remove("hidden");
+      renderActiveQuizQuestion();
+    }
+
+    function backToQuizSetup() {
+      document.getElementById("quiz-active-panel").classList.add("hidden");
+      document.getElementById("quiz-summary-panel").classList.add("hidden");
+      document.getElementById("quiz-setup-panel").classList.remove("hidden");
+      updateMatchingCount();
+    }
+
+    function calculateTotalQuizScore() {
+      let earned = 0;
+      let totalSubmitted = 0;
+      Object.values(userQuizAnswers).forEach(ans => {
+        if (ans.submitted) {
+          totalSubmitted++;
+          if (ans.isCorrect) earned++;
+        }
+      });
+      return { earned, totalSubmitted };
+    }
+
+    function renderActiveQuizQuestion() {
+      const q = activeQuizQuestions[currentQuizIndex];
+      if (!q) return;
+
+      const { earned, totalSubmitted } = calculateTotalQuizScore();
+      document.getElementById("quiz-progress-label").textContent = `題目 ${currentQuizIndex + 1} / ${activeQuizQuestions.length}`;
+      document.getElementById("quiz-score-live").textContent = `已答對：${earned} / ${totalSubmitted} 題`;
+
+      document.getElementById("btn-prev-q").disabled = currentQuizIndex === 0;
+      document.getElementById("btn-prev-q").classList.toggle("opacity-40", currentQuizIndex === 0);
+
+      const state = userQuizAnswers[q.id] || { value: "", submitted: false, orderArr: [] };
+      const isStarred = Boolean(mistakeMap[q.id]);
+
+      let inputHtml = "";
+
+      if (q.type === "mc" || q.type === "tf") {
+        inputHtml = `
+          <div class="space-y-2.5 mt-4">
+            ${q.options.map(opt => {
+              const selected = state.value === opt;
+              let btnStyle = "bg-white hover:bg-[#FBF8F1]";
+              if (state.submitted) {
+                if (opt === q.answer) btnStyle = "bg-[#B8F2E6] border-emerald-700 font-bold";
+                else if (selected && opt !== q.answer) btnStyle = "bg-[#FFCAD4] border-rose-700 line-through";
+              } else if (selected) {
+                btnStyle = "bg-[#FFE680] font-bold";
+              }
+              return `
+                <button onclick="selectMcOption('${q.id}', '${opt.replace(/'/g, "\\'")}')" ${state.submitted ? "disabled" : ""} class="w-full text-left p-3 rounded-xl border-2 border-[#2D2A26] transition ${btnStyle}">
+                  ${opt}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.type === "order") {
+        const currentSeq = state.orderArr && state.orderArr.length ? state.orderArr : [];
+        inputHtml = `
+          <div class="mt-4 space-y-3">
+            <div class="text-xs font-bold text-stone-600">👆 請按先後次序點擊以下字母組成序列：</div>
+            <div class="flex flex-wrap gap-2">
+              ${q.items.map(letter => {
+                const used = currentSeq.includes(letter);
+                return `
+                  <button onclick="appendOrderItem('${q.id}', '${letter}')" ${state.submitted || used ? "disabled" : ""} class="sketch-btn px-4 py-2 text-sm font-bold ${used ? "bg-stone-200 text-stone-400" : "bg-[#FFE680]"}">
+                    ${letter}
+                  </button>
+                `;
+              }).join("")}
+              ${!state.submitted ? `<button onclick="resetOrderSeq('${q.id}')" class="sketch-btn bg-white px-3 py-2 text-xs font-bold text-rose-700">🔄 重設次序</button>` : ""}
+            </div>
+            <div class="p-3 bg-[#FBF8F1] rounded-xl border-2 border-dashed border-[#2D2A26] min-h-[48px] flex items-center justify-between">
+              <span class="text-sm font-bold">你的排序：<span class="text-rose-800 text-base">${currentSeq.length ? currentSeq.join(" ➔ ") : "（尚未選擇）"}</span></span>
+              ${!state.submitted && currentSeq.length === q.items.length ? `<button onclick="submitOrderAnswer('${q.id}')" class="sketch-btn bg-[#B8F2E6] px-4 py-1 text-xs font-bold">✔️ 確認提交</button>` : ""}
+            </div>
+          </div>
+        `;
+      } else if (q.type === "fill") {
+        inputHtml = `
+          <div class="mt-4 space-y-3">
+            <input type="text" id="fill-input-${q.id}" value="${state.value || ""}" ${state.submitted ? "disabled" : ""} placeholder="請輸入答案（如有多項請用頓號「、」分隔）" class="w-full p-3 rounded-xl border-2 border-[#2D2A26] bg-white text-base font-bold focus:outline-none focus:ring-2 focus:ring-[#FFE680]" />
+            ${!state.submitted ? `<button onclick="submitFillAnswer('${q.id}')" class="sketch-btn bg-[#B8F2E6] px-5 py-2 text-sm font-bold">✔️ 提交批改</button>` : ""}
+          </div>
+        `;
+      } else {
+        inputHtml = `
+          <div class="mt-4 space-y-3">
+            <textarea id="subj-input-${q.id}" rows="4" ${state.submitted ? "disabled" : ""} placeholder="請在此輸入你的答案（建議運用「論點＋引文＋解釋」作答，系統會自動比對得分關鍵字）..." class="w-full p-3 rounded-xl border-2 border-[#2D2A26] bg-white text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#FFE680]">${state.value || ""}</textarea>
+            ${!state.submitted ? `<button onclick="submitSubjectiveAnswer('${q.id}')" class="sketch-btn bg-[#B8F2E6] px-5 py-2 text-sm font-bold">🔍 智能批改及對照標準答案</button>` : ""}
+          </div>
+        `;
+      }
+
+      let feedbackHtml = "";
+      if (state.submitted) {
+        const badgeClass = state.isCorrect ? "bg-[#B8F2E6] text-emerald-900" : "bg-[#FFCAD4] text-rose-900";
+        const statusTitle = state.isCorrect ? "✅ 答對了！做得好！" : "❌ 需要重溫（已自動加入錯題本）";
+
+        let keywordFeedback = "";
+        if (q.keywords && q.keywords.length) {
+          keywordFeedback = `
+            <div class="mt-2 pt-2 border-t border-stone-300 text-xs">
+              <div class="font-bold mb-1">🎯 得分關鍵字命中檢測：</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${q.keywords.map(kw => {
+                  const hit = state.hitKeywords && state.hitKeywords.includes(kw);
+                  return `<span class="px-2 py-0.5 rounded border border-[#2D2A26] font-bold ${hit ? "bg-[#B8F2E6]" : "bg-rose-100 text-rose-800"}">${hit ? "✔️" : "⭕"} ${kw}</span>`;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        feedbackHtml = `
+          <div class="mt-5 p-4 rounded-xl border-2 border-[#2D2A26] ${badgeClass}">
+            <div class="font-bold text-base mb-1">${statusTitle}</div>
+            <div class="text-sm bg-white p-3 rounded-lg border border-[#2D2A26] text-[#2D2A26] space-y-1.5">
+              <div><b>【標準答案】</b>：<span class="font-bold text-rose-800 whitespace-pre-line">${q.answer}</span></div>
+              <div class="text-xs text-stone-700 leading-relaxed"><b>【詳解與得分要點】</b>：${q.explanation}</div>
+              ${keywordFeedback}
+            </div>
+          </div>
+        `;
+      }
+
+      const cardEl = document.getElementById("quiz-question-card");
+      cardEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#2D2A26] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs px-2.5 py-0.5 bg-[#FFE680] border border-[#2D2A26] rounded-full font-bold">${q.topicName}</span>
+            <span class="text-xs px-2.5 py-0.5 bg-[#BDE0FE] border border-[#2D2A26] rounded-full font-bold">${q.typeName}</span>
+          </div>
+          <button onclick="toggleStarMistake('${q.id}')" class="sketch-btn px-3 py-1 text-xs font-bold ${isStarred ? "bg-[#FFCAD4]" : "bg-white"}">
+            ${isStarred ? "⭐ 已收錄入錯題本" : "☆ 收藏入錯題本"}
+          </button>
+        </div>
+        <div class="mt-4 text-base md:text-lg font-bold whitespace-pre-line leading-relaxed">${q.question}</div>
+        ${inputHtml}
+        ${feedbackHtml}
+      `;
+    }
+
+    function recordMistakeIfWrong(q, userVal) {
+      mistakeMap[q.id] = {
+        id: q.id,
+        topicName: q.topicName,
+        typeName: q.typeName,
+        question: q.question,
+        userAnswer: userVal || "（未作答）",
+        correctAnswer: q.answer,
+        explanation: q.explanation,
+        time: new Date().toLocaleTimeString("zh-HK", { hour: "2-digit", minute: "2-digit" })
+      };
+      safeSaveMistakes();
+    }
+
+    function toggleStarMistake(qId) {
+      const q = questionBank.find(item => item.id === qId);
+      if (!q) return;
+      if (mistakeMap[qId]) {
+        delete mistakeMap[qId];
+        safeSaveMistakes();
+      } else {
+        const st = userQuizAnswers[qId];
+        recordMistakeIfWrong(q, st && st.value ? st.value : "（手動星號收藏）");
+      }
+      renderActiveQuizQuestion();
+    }
+
+    function selectMcOption(qId, opt) {
+      const q = questionBank.find(item => item.id === qId);
+      if (!q) return;
+      const isCorrect = opt === q.answer;
+      userQuizAnswers[qId] = {
+        value: opt,
+        submitted: true,
+        isCorrect
+      };
+      if (!isCorrect) recordMistakeIfWrong(q, opt);
+      renderActiveQuizQuestion();
+    }
+
+    function appendOrderItem(qId, letter) {
+      if (!userQuizAnswers[qId]) userQuizAnswers[qId] = { value: "", submitted: false, orderArr: [] };
+      const arr = userQuizAnswers[qId].orderArr || [];
+      if (!arr.includes(letter)) arr.push(letter);
+      userQuizAnswers[qId].orderArr = arr;
+      renderActiveQuizQuestion();
+    }
+
+    function resetOrderSeq(qId) {
+      userQuizAnswers[qId] = { value: "", submitted: false, orderArr: [] };
+      renderActiveQuizQuestion();
+    }
+
+    function submitOrderAnswer(qId) {
+      const q = questionBank.find(item => item.id === qId);
+      if (!q || !userQuizAnswers[qId]) return;
+      const userSeq = (userQuizAnswers[qId].orderArr || []).join("->");
+      const isCorrect = userSeq === q.answer;
+      userQuizAnswers[qId].value = userSeq;
+      userQuizAnswers[qId].submitted = true;
+      userQuizAnswers[qId].isCorrect = isCorrect;
+      if (!isCorrect) recordMistakeIfWrong(q, userSeq);
+      renderActiveQuizQuestion();
+    }
+
+    function submitFillAnswer(qId) {
+      const q = questionBank.find(item => item.id === qId);
+      const inputEl = document.getElementById(`fill-input-${qId}`);
+      if (!q || !inputEl) return;
+      const rawVal = inputEl.value.trim();
+      const norm = s => s.replace(/\s+/g, "").replace(/,/g, "、").replace(/，/g, "、");
+      const validList = (q.acceptAnswers || [q.answer]).map(norm);
+      const isCorrect = validList.includes(norm(rawVal));
+      userQuizAnswers[qId] = {
+        value: rawVal,
+        submitted: true,
+        isCorrect
+      };
+      if (!isCorrect) recordMistakeIfWrong(q, rawVal);
+      renderActiveQuizQuestion();
+    }
+
+    function submitSubjectiveAnswer(qId) {
+      const q = questionBank.find(item => item.id === qId);
+      const inputEl = document.getElementById(`subj-input-${qId}`);
+      if (!q || !inputEl) return;
+      const rawVal = inputEl.value.trim();
+      const kws = q.keywords || [];
+      const hitKeywords = kws.filter(kw => rawVal.includes(kw));
+      const isCorrect = kws.length > 0 ? (hitKeywords.length >= Math.ceil(kws.length * 0.5)) : rawVal.length > 5;
+      userQuizAnswers[qId] = {
+        value: rawVal,
+        submitted: true,
+        isCorrect,
+        hitKeywords
+      };
+      if (!isCorrect) recordMistakeIfWrong(q, rawVal);
+      renderActiveQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIndex < activeQuizQuestions.length - 1) {
+        currentQuizIndex++;
+        renderActiveQuizQuestion();
+      } else {
+        finishQuizSummary();
+      }
+    }
+
+    function prevQuizQuestion() {
+      if (currentQuizIndex > 0) {
+        currentQuizIndex--;
+        renderActiveQuizQuestion();
+      }
+    }
+
+    function finishQuizSummary() {
+      const { earned, totalSubmitted } = calculateTotalQuizScore();
+      const total = activeQuizQuestions.length;
+      const pct = total > 0 ? Math.round((earned / total) * 100) : 0;
+      document.getElementById("quiz-active-panel").classList.add("hidden");
+      document.getElementById("quiz-summary-panel").classList.remove("hidden");
+      document.getElementById("quiz-final-score-text").textContent = `你在 ${total} 題中答對了 ${earned} 題（準確率：${pct}%，已作答 ${totalSubmitted} 題）`;
+    }
+
+    function renderMistakesList() {
+      const container = document.getElementById("mistakes-list-container");
+      if (!container) return;
+      const entries = Object.values(mistakeMap);
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center bg-[#FBF8F1] rounded-xl border-2 border-dashed border-[#2D2A26]">
+            <div class="text-3xl mb-2">🌟</div>
+            <div class="font-bold text-base">目前錯題本是空的！</div>
+            <p class="text-xs text-stone-600 mt-1">去「✏️ 互動測驗」挑戰題目，答錯或點擊星號收藏的題目會自動記錄在這裏。</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = entries.map(item => `
+        <div class="p-4 rounded-xl border-2 border-[#2D2A26] bg-[#FFFDF9] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs px-2.5 py-0.5 bg-[#FFE680] border border-[#2D2A26] rounded-full font-bold">${item.topicName}</span>
+              <span class="text-xs px-2.5 py-0.5 bg-[#BDE0FE] border border-[#2D2A26] rounded-full font-bold">${item.typeName}</span>
+            </div>
+            <button onclick="removeMistakeItem('${item.id}')" class="sketch-btn bg-[#B8F2E6] px-3 py-1 text-xs font-bold">✔️ 已掌握（移除）</button>
+          </div>
+          <div class="font-bold text-sm md:text-base whitespace-pre-line">${item.question}</div>
+          <div class="text-xs bg-rose-50 p-2.5 rounded border border-rose-300 text-rose-900">
+            <b>❌ 你的作答／記錄：</b> ${item.userAnswer}
+          </div>
+          <div class="text-xs bg-[#B8F2E6]/40 p-2.5 rounded border border-[#2D2A26] text-[#2D2A26] whitespace-pre-line">
+            <b>✅ 標準答案：</b> ${item.correctAnswer}\n<b>💡 重點解析：</b> ${item.explanation}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function removeMistakeItem(qId) {
+      delete mistakeMap[qId];
+      safeSaveMistakes();
+      renderMistakesList();
+    }
+
+    function clearAllMistakes() {
+      mistakeMap = {};
+      safeSaveMistakes();
+      renderMistakesList();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      safeLoadStorage();
+      renderClozeSection();
+      renderCurrentFlashcard();
+      renderPodcastSection();
+      updateMatchingCount();
+    });
+  </script>
+</body>
+</html>

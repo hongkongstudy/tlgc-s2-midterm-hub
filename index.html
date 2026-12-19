@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gianna 2D (13)｜2026–2027 中期試全科溫習總站</title>
+  <style>
+    :root {
+      --bg: #fdf8f2;
+      --card: #ffffff;
+      --ink: #2c2520;
+      --muted: #6f655d;
+      --accent: #d97736;
+      --accent-soft: #fff0e2;
+      --green: #1f7a53;
+      --green-soft: #e6f6ee;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --border: #eadfd3;
+      --shadow: 0 6px 20px rgba(72, 52, 34, 0.06);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #fff5e8 0%, #fde9d4 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 18px 18px;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 1.55rem; color: #3d2817; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; }
+    .countdown-pill {
+      background: var(--card);
+      border: 1.5px solid #f0c9a5;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--accent);
+      box-shadow: var(--shadow);
+      font-size: 0.95rem;
+    }
+    .progress-wrap {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 10px;
+      background: #efe6dc;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e08b49, #1f7a53);
+      transition: width 0.25s ease;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 18px 0 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .subj-title { font-size: 1.12rem; font-weight: 700; margin: 0; }
+    .exam-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .b-ok { background: var(--green-soft); color: var(--green); }
+    .b-part { background: var(--amber-soft); color: var(--amber); }
+    .b-todo { background: var(--blue-soft); color: var(--blue); }
+    .scope { font-size: 0.86rem; color: var(--muted); margin: 4px 0; }
+    .warn {
+      font-size: 0.8rem;
+      background: var(--red-soft);
+      color: var(--red);
+      padding: 6px 9px;
+      border-radius: 8px;
+      margin-top: 4px;
+    }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn.sec { background: #f2e8de; color: #4a3a2d; }
+    .btn:hover { opacity: 0.9; }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #3d2817;
+      color: #fff;
+      border-color: #3d2817;
+    }
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .day-card.outing { border-left: 5px solid #f59e0b; }
+    .day-card.exam { border-left: 5px solid #dc2626; }
+    .day-card.sunday { border-left: 5px solid #2563eb; }
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .day-title { font-weight: 700; font-size: 1rem; }
+    .day-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f3ece4;
+      color: #5c4f44;
+    }
+    .task-list { display: flex; flex-direction: column; gap: 7px; }
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #fcf9f5;
+      border: 1px solid #f1e8de;
+      cursor: pointer;
+    }
+    .task-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-item.checked {
+      background: var(--green-soft);
+      border-color: #b7e4cc;
+      color: #145337;
+    }
+    .task-item.checked .task-text { text-decoration: line-through; opacity: 0.8; }
+    .slot-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: #e9dfd4;
+      color: #4a3a2d;
+      margin-right: 6px;
+    }
+    .slot-maths { background: #dbeafe; color: #1e40af; }
+    .slot-exam { background: #fee2e2; color: #991b1b; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #f7ede2; color: #3d2817; font-weight: 700; }
+    .rule-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <h1>🐾 Gianna 2D (13)｜2026–2027 中期試全科溫習總站</h1>
+          <p class="subtitle">真光女書院 True Light Girls' College ・ 溫習期：12/19 – 1/15 ・ 每晚固定操數 1 小時</p>
+        </div>
+        <div class="countdown-pill" id="countdownPill">計算倒數中...</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>✅ 每日溫習打卡總進度（自動儲存在此裝置）</span>
+          <span id="progressText">0 / 0 (0%)</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('subjects', this)">📚 各科溫習傳送門 (8科)</button>
+      <button class="tab-btn" onclick="switchTab('schedule', this)">📅 每日溫習打卡表 (12/19–1/15)</button>
+      <button class="tab-btn" onclick="switchTab('timetable', this)">📌 考試時間表 &amp; 注意事項</button>
+    </div>
+
+    <!-- TAB 1: SUBJECTS -->
+    <section id="tab-subjects" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <h2 class="subj-title">🔬 Science 科學</h2>
+              <span class="exam-date">1/4 (一) Rm 304</span>
+            </div>
+            <span class="badge b-ok">✅ 已上線齊備</span>
+            <p class="scope">範圍：Unit 8 電的使用 (8.1–8.6, P.90–130, 141–170) ＋ Unit 11 力與運動 (11.1–11.4, P.168–203)</p>
+            <div class="warn">🚫 注意：U11.5 摩擦力 及 U11.6 作用力與反作用力 **唔考**，唔使睇片！</div>
+          </div>
+          <div class="links">
+            <a class="btn" href="https://hongkongstudy.github.io/tlgc-s2-science/" target="_blank">打開 Science 總站 ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <h2 class="subj-title">🌏 Geography 地理</h2>
+              <span class="exam-date">1/5 (二) Hall</span>
+            </div>
+            <span class="badge b-part">🟡 UT1 網頁已掛上｜待補 2.4–3.2</span>
+            <p class="scope">範圍：C2 P.4–5, 8–18, 20–21, 28–33 ＋ Map Reading 方向 (P.36–38) &amp; 比例尺 (P.24–26)</p>
+            <div class="warn">📏 記得帶：量角器、直尺、HKEAA 認可計算機</div>
+          </div>
+          <div class="links">
+            <a class="btn" href="./geog-ut1/" target="_blank">打開 UT1 筆記 &amp; 地圖工具 ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <h2 class="subj-title">📖 Chinese 中文</h2>
+              <span class="exam-date">1/5 卷一｜1/11 卷二</span>
+            </div>
+            <span class="badge b-part">🟡 已掛上孟嘗君｜待補其餘 3 篇＋實用文</span>
+            <p class="scope">卷一：《孟嘗君列傳》《世說新語(四則)》《在風中》《湖心亭看雪》＋課外《香港略論》＋單元1–3語文運用<br>卷二：命題作文 (500字+) ＋ 實用文（啟事 / 投訴信）</p>
+            <div class="warn">🚫 舊網頁入面嘅《回家》今次 **唔考**，睇《孟嘗君列傳》同短語就夠！</div>
+          </div>
+          <div class="links">
+            <a class="btn" href="./chinese-ut1/" target="_blank">打開《孟嘗君列傳》溫習頁 ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <h2 class="subj-title">🏛️ History 世界歷史</h2>
+              <span class="exam-date">1/6 (三) Hall</span>
+            </div>
+            <span class="badge b-todo">🎬 影片 Ep01–23 已齊｜待補互動網頁</span>
+            <p class="scope">範圍：Ch.1 From Medieval to Modern-day、Ch.2 Renaissance、Ch.3 Reformation、Ch.4 Scientific Revolution（Notes P.1–16）</p>
+            <div class="warn">🚫 iCloud 內嘅 Ep24–Ep50（啟蒙運動、工業革命）**唔考**，切勿溫錯！</div>
+          </div>
+          <div class="links">
+            <span class="btn sec">請到 iCloud History Video 睇 Ep01–23</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <h2 class="subj-title">🔤 English 英文</h2>
+              <span class="exam-date">1/6, 11, 12, 14</span>
+            </div>
+            <span class="badge b-ok">✅ Paper 5 已上線齊備</span>
+            <p class="scope">Paper 5 G.E.：Vocabulary (U1, 2, 7, Focus 3)、Tenses (Active/Passive)、35 Phrasal Verbs、Word Forms、Sentence-rewriting</p>
+          </div>
+          <div class="links">
+            <a class="btn" href="https://hongkongstudy.github.io/S2EnglishMidTerm/" target="_blank">Paper 5 1,600題題庫 ↗</a>
+            <a class="btn sec" href="https://hongkongstudy.github.io/S2EnglishMidTermSummary/" target="_blank">重點速記 ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <h2 class="subj-title">⚖️ CES 公經社</h2>
+              <span class="exam-date">1/7 (四) Rm 304</span>
+            </div>
+            <span class="badge b-part">🟢 M2.2 &amp; M2.1 已上線｜待補理財 Ch.2–3</span>
+            <p class="scope">範圍：Part I 理財 (Ch.1–3)、Module 2.1 跨越成長挑戰、Module 2.2 香港特區的管治 (TB P.1–26, Handout P.1–11)</p>
+          </div>
+          <div class="links">
+            <a class="btn" href="https://hongkongstudy.github.io/S2CESMidTermM2-2/" target="_blank">Module 2.2 互動網 ↗</a>
+            <a class="btn sec" href="./ces-m21/" target="_blank">M2.1 + 理財Ch.1 Podcast 網 ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <h2 class="subj-title">📐 Mathematics 數學</h2>
+              <span class="exam-date">1/8 (五) Hall</span>
+            </div>
+            <span class="badge b-ok">✅ 已上線齊備（每晚必操 1 小時）</span>
+            <p class="scope">範圍：Book 1B Ch.8、Book 2A Ch.1–6、Book 2B Ch.7.1–7.2</p>
+          </div>
+          <div class="links">
+            <a class="btn" href="https://hongkongstudy.github.io/S2MathsMidTerm/" target="_blank">打開 3,105 題數學題庫 ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <h2 class="subj-title">📜 Chinese History 中史</h2>
+              <span class="exam-date">1/15 (五) Hall</span>
+            </div>
+            <span class="badge b-ok">✅ 已上線齊備</span>
+            <p class="scope">範圍：五代的興替至晚明政局與明朝滅亡（課本 P.4–28, 45–78, 100–103；作業 P.2–13, 20–30, 39–40）</p>
+          </div>
+          <div class="links">
+            <a class="btn" href="https://hongkongstudy.github.io/S2-Chi-History-MidTerm/" target="_blank">打開奶油貓中史手帳 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SCHEDULE -->
+    <section id="tab-schedule" class="panel">
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterDays('all', this)">全部日期 (12/19–1/15)</button>
+        <button class="filter-btn" onclick="filterDays('pre', this)">考前假期衝刺 (12/19–1/3)</button>
+        <button class="filter-btn" onclick="filterDays('exam', this)">考試週作戰 (1/4–1/15)</button>
+      </div>
+      <div id="scheduleContainer"></div>
+    </section>
+
+    <!-- TAB 3: TIMETABLE -->
+    <section id="tab-timetable" class="panel">
+      <div class="rule-box">
+        <strong>📌 真光女書院 2D 班中期試重要規則（行政通告 87b）：</strong>
+        <ul>
+          <li><strong>回校時間</strong>：所有考試於 <strong>1:30 pm</strong> 開始，須於 <strong>1:15 pm 前</strong>回校拍咭。</li>
+          <li><strong>自修室</strong>：考試期間 8:30 am – 6:45 pm 可使用 <strong>Rm 205</strong>；無考試日（1/13）不可回校。</li>
+          <li><strong>請假規則</strong>：如生病須於當日 <strong>1:05 pm 前</strong>致電校務處，並交家長信及醫生紙。</li>
+          <li><strong>成績比重</strong>：中二全年成績佔高中選科分數 <strong>20%</strong>。</li>
+        </ul>
+      </div>
+      <table>
+        <thead>
+          <tr><th>日期</th><th>科目 / 試卷</th><th>時間</th><th>2D 班試場</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1/4 (一)</td><td>Science</td><td>1:30 – 3:00 pm</td><td>Rm 304</td></tr>
+          <tr><td>1/5 (二)</td><td>Geography / 中文卷一閱讀</td><td>1:30–2:30 / 3:00–4:10 pm</td><td>Hall</td></tr>
+          <tr><td>1/6 (三)</td><td>History / English 1 Reading</td><td>1:30–2:30 / 3:00–4:00 pm</td><td>Hall</td></tr>
+          <tr><td>1/7 (四)</td><td>CES 公民、經濟與社會</td><td>1:30 – 2:30 pm</td><td>Rm 304</td></tr>
+          <tr><td>1/8 (五)</td><td>Mathematics 1 &amp; 2</td><td>1:30–2:45 / 3:15–4:00 pm</td><td>Hall</td></tr>
+          <tr><td>1/11 (一)</td><td>English 5 G.E. / 中文卷二寫作</td><td>1:30–2:15 / 2:45–4:15 pm</td><td>Hall</td></tr>
+          <tr><td>1/12 (二)</td><td>English 3 Listening / English 4 Speaking</td><td>1:30–2:20 / 2:50–4:30 pm</td><td>Hall / Rm 405</td></tr>
+          <tr><td>1/13 (三)</td><td><em>無考試（在家溫習）</em></td><td>—</td><td>—</td></tr>
+          <tr><td>1/14 (四)</td><td>English 2 Writing</td><td>1:30 – 2:30 pm</td><td>Hall</td></tr>
+          <tr><td>1/15 (五)</td><td>Chinese History 中史</td><td>1:30 – 2:30 pm</td><td>Hall</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const SCHEDULE = [
+      { id: "d1219", phase: "pre", type: "", title: "12/19 (六) 🎂 Gianna 生日輕鬆日", tag: "生日放鬆", tasks: [
+        { id: "t1219a", slot: "自由 1–1.5h", cls: "", text: "清晒週末學校功課，其餘時間開心慶祝生日！" }
+      ]},
+      { id: "d1220", phase: "pre", type: "sunday", title: "12/20 (日) 週日（14:00 開始）", tag: "17:30–18:30 英文補習", tasks: [
+        { id: "t1220a", slot: "14:00–17:00", cls: "", text: "【Science】睇 U8 影片 (8.1–8.4) ＋ GitHub Science U8 刷題" },
+        { id: "t1220b", slot: "17:30–18:30", cls: "", text: "【English】每週英文補習" },
+        { id: "t1220c", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】重做 Test 1 錯題（1B Ch.8 / 2A Ch.1）" }
+      ]},
+      { id: "d1221", phase: "pre", type: "", title: "12/21 (一) 正常上學日", tag: "放學後 2h", tasks: [
+        { id: "t1221a", slot: "16:30–17:30", cls: "", text: "【中文】重溫《孟嘗君列傳》網頁（只溫孟嘗君，唔溫回家）＋ 語文運用 P.1.42" },
+        { id: "t1221b", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】2A Ch.2 恆等式與因式分解（20 題）" }
+      ]},
+      { id: "d1222", phase: "pre", type: "", title: "12/22 (二) 🎄 聖誕聯歡半日（1:00 放學）", tag: "半日假 3h", tasks: [
+        { id: "t1222a", slot: "14:30–16:30", cls: "", text: "【Geography】Geog UT1 網頁（1.1, 2.1–2.3）＋ 聽 4 集廣東話 Podcast" },
+        { id: "t1222b", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】2A Ch.3 代數分式（20 題）" }
+      ]},
+      { id: "d1223", phase: "pre", type: "", title: "12/23 (三) 假期第 1 日", tag: "標準 5 小時", tasks: [
+        { id: "t1223a", slot: "09:30–10:30", cls: "", text: "【English】GitHub Paper 5 速記 50 個必考字詞（Part A & B）" },
+        { id: "t1223b", slot: "14:00–17:15", cls: "", text: "【History】睇 Ep01–Ep13（Ch.1 + Ch.2 文藝復興）＋ 對筆記 P.1–8" },
+        { id: "t1223c", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】2A Ch.4 幾何角與直線圖形" }
+      ]},
+      { id: "d1224", phase: "pre", type: "", title: "12/24 (四) 假期第 2 日", tag: "標準 5 小時", tasks: [
+        { id: "t1224a", slot: "09:30–10:30", cls: "", text: "【CES】背熟 M2.2 英文 Glossary 定義（防止填充串錯字）" },
+        { id: "t1224b", slot: "14:00–17:15", cls: "", text: "【Science】睇 U8.5–8.6 影片 ＋ GitHub U8 錯題重做" },
+        { id: "t1224c", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】2A Ch.5 全等三角形（重做 Test 2 錯題）" }
+      ]},
+      { id: "d1225", phase: "pre", type: "outing", title: "12/25 (五) 🎄 聖誕外出日", tag: "扣午段｜只溫早晚 2h", tasks: [
+        { id: "t1225a", slot: "09:30–10:30", cls: "", text: "【中文】背《世說新語(四則)》文言字詞解釋 ＋ 課文主旨" },
+        { id: "t1225b", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】2A Ch.6 統計圖表與次數多邊形（20 題）" }
+      ]},
+      { id: "d1226", phase: "pre", type: "outing", title: "12/26 (六) 🎁 外出日", tag: "扣午段｜只溫早晚 2h", tasks: [
+        { id: "t1226a", slot: "09:30–10:30", cls: "", text: "【Geography】熟背地理必背英文詞彙 ＋ Map Reading 方向與比例尺換算" },
+        { id: "t1226b", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】2B Ch.7.1–7.2 聯立二元一次方程（20 題）" }
+      ]},
+      { id: "d1227", phase: "pre", type: "sunday", title: "12/27 (日) 週日（14:00 開始）", tag: "17:30–18:30 英文補習", tasks: [
+        { id: "t1227a", slot: "14:00–17:00", cls: "", text: "【中史】GitHub 中史網頁「五代至北宋・南宋」＋ 做題庫 40 題" },
+        { id: "t1227b", slot: "17:30–18:30", cls: "", text: "【English】每週英文補習" },
+        { id: "t1227c", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】GitHub Maths 混合 MC 計時操練（25 題 / 35 分鐘）" }
+      ]},
+      { id: "d1228", phase: "pre", type: "", title: "12/28 (一) 假期第 6 日", tag: "標準 5 小時", tasks: [
+        { id: "t1228a", slot: "09:30–10:30", cls: "", text: "【English】Paper 5 Part D 35 個 Phrasal Verbs 速記卡" },
+        { id: "t1228b", slot: "14:00–17:15", cls: "", text: "【CES】GitHub M2.2 題庫 ＋ M2.1 Podcast 網 ＋ 理財 Ch.2–3 筆記" },
+        { id: "t1228c", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】1B Ch.8 近似與估算 ＋ 2A Ch.1 誤差" }
+      ]},
+      { id: "d1229", phase: "pre", type: "", title: "12/29 (二) 假期第 7 日", tag: "標準 5 小時", tasks: [
+        { id: "t1229a", slot: "09:30–10:30", cls: "", text: "【History】默寫 Ch.1–4 重要人名、專有名詞及名畫配對" },
+        { id: "t1229b", slot: "14:00–17:15", cls: "", text: "【中文】睇《在風中》6 條片 ＋ 溫《湖心亭看雪》&《香港略論》工作紙" },
+        { id: "t1229c", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】2A Ch.2–3 代數長題目步驟分操練" }
+      ]},
+      { id: "d1230", phase: "pre", type: "", title: "12/30 (三) 假期第 8 日", tag: "標準 5 小時", tasks: [
+        { id: "t1230a", slot: "09:30–10:30", cls: "", text: "【中史】重做 GitHub 中史錯題本 ＋ 記熟填充專有名詞" },
+        { id: "t1230b", slot: "14:00–17:15", cls: "", text: "【Geography】溫 2.4–2.6 颱風山竹影響/預防 ＋ 3.1–3.2 香港地勢與山泥傾瀉" },
+        { id: "t1230c", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】2A Ch.4–5 幾何證明題操練" }
+      ]},
+      { id: "d1231", phase: "pre", type: "outing", title: "12/31 (四) 🎆 除夕外出日", tag: "扣午段｜只溫早晚 2h", tasks: [
+        { id: "t1231a", slot: "09:30–10:30", cls: "", text: "【CES】理財 Ch.2–3 重點（存款/債券/股票風險回報 ＋ 50/30/20 法則）" },
+        { id: "t1231b", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】2B Ch.7.1–7.2 應用題操練" }
+      ]},
+      { id: "d0101", phase: "pre", type: "", title: "1/1 (五) 元旦全日衝刺", tag: "標準 5 小時", tasks: [
+        { id: "t0101a", slot: "09:30–10:30", cls: "", text: "【History】睇 Ep14–Ep23（Ch.3 宗教改革 + Ch.4 科學革命）" },
+        { id: "t0101b", slot: "14:00–17:15", cls: "", text: "【English】Paper 5 刷題（Part C, E, F）＋ 重溫 Paper 3 Data File 失分位" },
+        { id: "t0101c", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】Mock 計時模擬卷（Section A + B）" }
+      ]},
+      { id: "d0102", phase: "pre", type: "", title: "1/2 (六) 考前最後週末", tag: "標準 5 小時", tasks: [
+        { id: "t0102a", slot: "09:30–10:30", cls: "", text: "【中史】元明至晚明滅亡精讀 ＋ 測驗錯題重做" },
+        { id: "t0102b", slot: "14:00–17:15", cls: "", text: "【Science】睇 U11.1–11.4 影片 ＋ GitHub Science U11 刷題（🚫 唔睇 11.5–11.6）" },
+        { id: "t0102c", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】全範圍錯題總複習" }
+      ]},
+      { id: "d0103", phase: "pre", type: "sunday", title: "1/3 (日) 開考前夕（14:00 開始）", tag: "17:30–18:30 英文補習", tasks: [
+        { id: "t0103a", slot: "14:00–17:00", cls: "", text: "【Science】U8 + U11 總複習與錯題本清零（準備聽日開考！）" },
+        { id: "t0103b", slot: "17:30–18:30", cls: "", text: "【English】每週英文補習" },
+        { id: "t0103c", slot: "20:00–21:00", cls: "slot-maths", text: "【Maths】輕鬆操 15 題保持手感，21:30 準時休息" }
+      ]},
+      { id: "d0104", phase: "exam", type: "exam", title: "1/4 (一) 開考 Day 1：Science", tag: "1:15 pm 前到校 (Rm 304)", tasks: [
+        { id: "t0104a", slot: "09:00–11:30", cls: "", text: "【Science】最後掃盲（電路圖符號、V=IR、v=d/t）" },
+        { id: "t0104b", slot: "13:30–15:00", cls: "slot-exam", text: "📝 考 Science（Rm 304）" },
+        { id: "t0104c", slot: "19:30–21:30", cls: "", text: "【Geog + 中文卷一】執齊量角器/直尺/計數機 ＋ 溫 Geog 及五篇中文課文主旨" }
+      ]},
+      { id: "d0105", phase: "exam", type: "exam", title: "1/5 (二) 開考 Day 2：Geog + 中文卷一", tag: "1:15 pm 前到校 (Hall)", tasks: [
+        { id: "t0105a", slot: "09:00–11:30", cls: "", text: "【Geog + 中文】Map Reading 方向比例尺 ＋ 《香港略論》/文言字詞" },
+        { id: "t0105b", slot: "13:30–16:10", cls: "slot-exam", text: "📝 考 Geography ＋ 中文卷一閱讀（Hall）" },
+        { id: "t0105c", slot: "19:30–21:30", cls: "", text: "【History + Eng 1】Ch.1–4 串字、名畫配對、DBQ ＋ 英文閱讀技巧" }
+      ]},
+      { id: "d0106", phase: "exam", type: "exam", title: "1/6 (三) 開考 Day 3：History + Eng 1", tag: "1:15 pm 前到校 (Hall)", tasks: [
+        { id: "t0106a", slot: "09:00–11:30", cls: "", text: "【History + Eng 1】Notes P.1–16 總覽 ＋ Reading 答題提醒" },
+        { id: "t0106b", slot: "13:30–16:00", cls: "slot-exam", text: "📝 考 History ＋ English 1 Reading（Hall）" },
+        { id: "t0106c", slot: "19:30–21:30", cls: "", text: "【CES】Part I 理財 Ch.1–3 ＋ M2.1 ＋ M2.2 全科衝刺" }
+      ]},
+      { id: "d0107", phase: "exam", type: "exam", title: "1/7 (四) 開考 Day 4：CES", tag: "1:15 pm 前到校 (Rm 304)", tasks: [
+        { id: "t0107a", slot: "09:00–11:30", cls: "", text: "【CES】必背英文 Glossary 默寫 ＋ 錯題重溫" },
+        { id: "t0107b", slot: "13:30–14:30", cls: "slot-exam", text: "📝 考 CES（Rm 304）" },
+        { id: "t0107c", slot: "19:30–21:30", cls: "slot-maths", text: "【Maths】全範圍計時模擬卷 ＋ 幾何定理理由總複習" }
+      ]},
+      { id: "d0108", phase: "exam", type: "exam", title: "1/8 (五) 開考 Day 5：Maths 1 & 2", tag: "1:15 pm 前到校 (Hall)", tasks: [
+        { id: "t0108a", slot: "09:00–11:30", cls: "slot-maths", text: "【Maths】易錯公式、單位及聯立方程驗算檢查" },
+        { id: "t0108b", slot: "13:30–16:00", cls: "slot-exam", text: "📝 考 Mathematics 1 & 2（Hall）" },
+        { id: "t0108c", slot: "19:30–21:00", cls: "", text: "考完第一週放鬆半晚，輕溫下週一 English 5 G.E. 錯題" }
+      ]},
+      { id: "d0109", phase: "exam", type: "", title: "1/9 (六) 考期週末", tag: "無考試", tasks: [
+        { id: "t0109a", slot: "早 + 午", cls: "", text: "【English 5 G.E.】Part A–F 錯題清零 ＋ 【中文卷二】啟事及投訴信格式、作文好句" }
+      ]},
+      { id: "d0110", phase: "exam", type: "sunday", title: "1/10 (日) 考期週日（14:00 開始）", tag: "17:30–18:30 英文補習", tasks: [
+        { id: "t0110a", slot: "14:00–17:00", cls: "", text: "【中文卷二】計時寫啟事 / 投訴信各一篇 ＋ 作文審題練筆" },
+        { id: "t0110b", slot: "17:30–18:30", cls: "", text: "【English】每週英文補習" },
+        { id: "t0110c", slot: "19:30–20:30", cls: "", text: "【English 5】最後檢查必背詞彙與 Phrasal Verbs" }
+      ]},
+      { id: "d0111", phase: "exam", type: "exam", title: "1/11 (一) 開考 Day 6：Eng 5 + 中文卷二", tag: "1:15 pm 前到校 (Hall)", tasks: [
+        { id: "t0111a", slot: "09:00–11:30", cls: "", text: "【Eng 5 + 中文卷二】錯題卡 ＋ 實用文格式檢查" },
+        { id: "t0111b", slot: "13:30–16:15", cls: "slot-exam", text: "📝 考 English 5 G.E. ＋ 中文卷二寫作（Hall）" },
+        { id: "t0111c", slot: "19:30–21:30", cls: "", text: "【Eng 3 & 4】Data File 執分秘笈 ＋ 口試朗讀及小組討論句式" }
+      ]},
+      { id: "d0112", phase: "exam", type: "exam", title: "1/12 (二) 開考 Day 7：Eng 3 & 4", tag: "1:15 pm 前到校 (Hall / Rm 405)", tasks: [
+        { id: "t0112a", slot: "09:00–11:30", cls: "", text: "【Eng 3 & 4】Part B 格式檢查 ＋ 口試自我練習" },
+        { id: "t0112b", slot: "13:30–16:30", cls: "slot-exam", text: "📝 考 English 3 Listening ＋ English 4 Speaking" },
+        { id: "t0112c", slot: "19:30–21:30", cls: "", text: "【Eng 2 + 中史】英文寫作三種文體框架 ＋ 中史「五代至宋元」" }
+      ]},
+      { id: "d0113", phase: "exam", type: "", title: "1/13 (三) 休考溫習日（不可回校）", tag: "在家全日衝刺", tasks: [
+        { id: "t0113a", slot: "09:30–11:30", cls: "", text: "【English 2 Writing】重溫範文、連接詞與寫作提綱" },
+        { id: "t0113b", slot: "14:00–17:15", cls: "", text: "【中史】GitHub 中史手帳全範圍（課本 P.4–28, 45–78, 100–103）＋ 題庫刷題" }
+      ]},
+      { id: "d0114", phase: "exam", type: "exam", title: "1/14 (四) 開考 Day 8：English 2 Writing", tag: "1:15 pm 前到校 (Hall)", tasks: [
+        { id: "t0114a", slot: "09:00–11:30", cls: "", text: "【English 2】寫作檢查清單（時態、格式、字數）" },
+        { id: "t0114b", slot: "13:30–14:30", cls: "slot-exam", text: "📝 考 English 2 Writing（Hall）" },
+        { id: "t0114c", slot: "19:30–21:30", cls: "", text: "【中史】最後總衝刺（明代政局、晚明滅亡、專有名詞默寫與錯題本）" }
+      ]},
+      { id: "d0115", phase: "exam", type: "exam", title: "1/15 (五) 壓軸日：Chinese History 🎉", tag: "1:15 pm 前到校 (Hall)", tasks: [
+        { id: "t0115a", slot: "09:00–11:30", cls: "", text: "【中史】最後 2 小時錯題本 ＋ 人物事件速記卡" },
+        { id: "t0115b", slot: "13:30–14:30", cls: "slot-exam", text: "📝 考 Chinese History（Hall）—— 全科完滿結束！" }
+      ]}
+    ];
+
+    const STORAGE_KEY = "tlgc_gianna_midterm_2627_v1";
+    let checkedMap = {};
+    try { checkedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap)); } catch (e) {}
+    }
+
+    function updateProgress() {
+      const total = SCHEDULE.reduce((acc, d) => acc + d.tasks.length, 0);
+      const done = SCHEDULE.reduce((acc, d) => acc + d.tasks.filter(t => checkedMap[t.id]).length, 0);
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressText").textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function renderSchedule(filter = "all") {
+      const wrap = document.getElementById("scheduleContainer");
+      wrap.innerHTML = "";
+      SCHEDULE.filter(d => filter === "all" || d.phase === filter).forEach(day => {
+        const card = document.createElement("div");
+        card.className = `day-card ${day.type}`;
+        card.innerHTML = `
+          <div class="day-header">
+            <span class="day-title">${day.title}</span>
+            <span class="day-tag">${day.tag}</span>
+          </div>
+          <div class="task-list"></div>
+        `;
+        const list = card.querySelector(".task-list");
+        day.tasks.forEach(t => {
+          const isChecked = !!checkedMap[t.id];
+          const label = document.createElement("label");
+          label.className = `task-item ${isChecked ? "checked" : ""}`;
+          label.innerHTML = `
+            <input type="checkbox" ${isChecked ? "checked" : ""} />
+            <div class="task-text">
+              <span class="slot-badge ${t.cls}">${t.slot}</span>${t.text}
+            </div>
+          `;
+          label.querySelector("input").addEventListener("change", (e) => {
+            checkedMap[t.id] = e.target.checked;
+            label.classList.toggle("checked", e.target.checked);
+            saveState();
+            updateProgress();
+          });
+          list.appendChild(label);
+        });
+        wrap.appendChild(card);
+      });
+    }
+
+    function filterDays(filter, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderSchedule(filter);
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`tab-${name}`).classList.add("active");
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const exam = new Date("2027-01-04T13:30:00+08:00");
+      const diffDays = Math.ceil((exam - now) / (1000 * 60 * 60 * 24));
+      const el = document.getElementById("countdownPill");
+      if (diffDays > 0) el.textContent = `⏳ 距離 1/4 開考仲有 ${diffDays} 日`;
+      else if (diffDays >= -11) el.textContent = `🔥 中期試進行中！加油 Gianna！`;
+      else el.textContent = `🎉 中期試圓滿結束！`;
+    }
+
+    updateCountdown();
+    renderSchedule("all");
+    updateProgress();
+  </script>
+</body>
+</html>
